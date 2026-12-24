@@ -1,0 +1,1 @@
+(async()=>{for(const m of[0,1]){const T=await require('./h.js')({vp:m?{width:390,height:780}:{width:1280,height:720},touch:!!m});await T.ev(()=>sim(1.5));await T.shot('k'+m);await T.b.close();console.log(T.errs.length)}})();

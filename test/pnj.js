@@ -1,0 +1,9 @@
+(async()=>{const T=await require('./h.js')();const{ev,b,p}=T;await p.evaluate('('+require('./bot.js').toString().replace('module.exports=','')+')()');
+await ev(async()=>{G.opt.auto=true;document.querySelector('#bn').click();await sim(3.6);Object.assign(G.f,{intro:1,starter:'p4',o2:1,foret:1,lac:1,ruines:1,col:1,cerf:1});G.L.ch=1;G.L.rp=9000;G.L.mounts={cerf:1,surf:1,grimpe:1,vol:1};G.L.st={marais:7,cote:7,volcan:7,gel:7,temple:5};G.L.money=50000;G.team=[mkC('p6',90),mkC('p9',90)]});
+for(const r of['clairval','marais','cote','volcan','gel','temple'])console.log(r,await ev(async r=>{if(WORLD.id!==r)await goRegion(r);const bad=[];let n=0;const last=()=>document.querySelectorAll('#cho button').length-1;
+for(const ch of[()=>0,last])for(const q of[...G.npc]){for(let k=0;k<2;k++){G.grace=99;G.mt=0;poser(q.x+.9,q.z+.9);G.wild.length=0;G.mode='world';G.lock=0;let c=0;BOT.ch=()=>{c++;return c>8?last():Math.min(last(),ch())};talk(q);await sim(.1);const t=await run(()=>G.mode==='world'&&!DLG.on&&!CHO,120);n++;if(t<0)bad.push(q.n+' '+G.mode+' '+document.querySelector('#cho').textContent.slice(0,60))}}
+// sites divers
+for(const c of WORLD.C.camps){for(const v of[0,1,2,3]){poser(c[1],c[2]+1);G.mode='world';BOT.ch=()=>v;rest();await sim(.1);const t=await run(()=>(G.mode==='world'||G.mode==='menu')&&!CHO,60);if(G.mode==='menu')closeMenu();n++;if(t<0)bad.push('camp '+c[0]+v)}}
+legPos();BOT.ch=()=>1;for(const l of legIci()){const q=WORLD.lp[l[0]];legende('p'+l[0],l[1],q[0],q[1]);await sim(.1);const t=await run(()=>G.mode==='world'&&!CHO,60);n++;if(t<0)bad.push('leg '+l[0])}
+BOT.ch=()=>0;for(const l of legIci()){healAll();const q=WORLD.lp[l[0]];poser(q[0],q[1]+2);legende('p'+l[0],l[1],q[0],q[1]);await sim(.1);const t=await run(()=>G.mode==='world'&&!CHO&&!BT.on,500);n++;if(t<0)bad.push('combat leg '+l[0])}
+BOT.ch=null;return n+' essais, bloqués : '+(bad.join(' | ')||'aucun')},r));await b.close();console.log('erreurs',T.errs.length)})();

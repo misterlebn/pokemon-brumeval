@@ -1,0 +1,17 @@
+(async()=>{const T=await require('./h.js')({vp:{width:1280,height:720}});const{p,ev,shot,b}=T;
+await ev(async()=>{document.querySelector('#bn').click();await sim(3.6);Object.assign(G.f,{intro:1,starter:'p7'});G.team=[mkC('p7',11),mkC('p92',10),mkC('p1',11)];G.grelots=8;G.baies=3;G.opt.auto=true;hud();
+window.talkAll=async()=>{let n=0;while(DLG.on&&n<60){act();await sim(.15);n++}};window.go=async(x,z,d,tod,s=.6)=>{G.p.x=x;G.p.z=z;G.p.dir=d;G.fol.x=x-1.2;G.fol.z=z+.7;G.tod=tod;G.wild.length=0;G.grace=9;const c=R.cam;c.tx=x;c.tz=z;c.ty=WORLD.h(x,z)+1;PT.length=0;await sim(s,1/20)};
+window.defi=async()=>{act();await sim(.4);await talkAll();await sim(.3);CHO.f(0);await until(()=>BT.menu)};
+window.gagne=async()=>{let n=0;while(BT.on&&n++<200){await until(()=>BT.menu||!BT.on,30);if(!BT.on)break;BT.E.c.hp=Math.min(BT.E.c.hp,3);const q=k=>BT.menu.find(b=>b.dataset.v===k);if(q('att'))q('att').click();else BT.menu[0].click();await sim(.1)}};
+await go(76,121.6,3.1,.93,1.2)});await shot('e0');
+await ev(async()=>{await go(35.4,57,3.4,.45);await defi()});await shot('e1');
+console.log(await ev(async()=>{await gagne();await sim(.6);await talkAll();await sim(2.6);return JSON.stringify([G.f,G.team.map(c=>c.sp+c.lv)])}));await shot('e2');
+await ev(async()=>{await until(()=>G.mode==='world',30);await go(107.8,105.8,1.4,.69);await defi()});await shot('e3');
+await ev(async()=>{await gagne();await sim(.6);await talkAll();await until(()=>G.mode==='world',30);await go(131.2,51,3,.5);await defi()});await shot('e4');
+console.log(await ev(async()=>{await gagne();await sim(.6);await talkAll();await until(()=>G.f.col,30);await sim(2);return JSON.stringify([G.f,G.team.map(c=>c.sp+c.lv),G.mode])}));await shot('e5');
+await ev(async()=>{await until(()=>G.mode==='world',30);await go(78,21.5,3.1,.86)});console.log(await ev(()=>near&&near.t+' '+goal()[0]));
+await ev(async()=>{act();await sim(1.7);});await shot('e6');
+await ev(async()=>{await sim(.5);await talkAll();await until(()=>BT.menu)});await shot('e7');
+console.log(await ev(async()=>{await gagne();await sim(3);await talkAll();await sim(2);return JSON.stringify([G.f,G.mode,goal()[0]])}));await shot('e8');
+console.log(await ev(async()=>{const t=await until(()=>G.mode==='world',30);return t+JSON.stringify([G.f,G.mode,gl.getError(),LIGHTS.length,PT.length])}));
+await b.close();console.log('erreurs',T.errs.length)})();

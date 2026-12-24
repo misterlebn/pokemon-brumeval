@@ -1,0 +1,12 @@
+(async()=>{const T=await require('./h.js')({vp:{width:1280,height:720}});const{p,ev,shot,b}=T;let i=0;const S=async()=>{await ev(()=>{document.querySelector('#toast').classList.remove('on');return new Promise(r=>setTimeout(r,250))});await shot('s'+i++)};
+await ev(async()=>{document.querySelector('#bn').click();await sim(3.6);Object.assign(G.f,{intro:1,starter:'p4',o2:1,foret:1,lac:1,ruines:1,col:1,cerf:1});G.L.ch=1;G.L.rp=9999;G.team=[mkC('p6',60),mkC('p25',60)];G.grelots=20;G.baies=9;for(const m in CREW)G.L.mounts[m]=1;hud();window.go=async(x,z,tod,o={})=>{poser(x,z);G.p.dir=o.dir===undefined?3.1:o.dir;G.tod=tod;G.wild.length=0;G.grace=9;G.cd=o.cd||15.5;G.cp=o.cp||.56;G.cy=o.cy||0;const c=R.cam;c.tx=G.p.x;c.tz=G.p.z;c.ty=hy(x,z)+1;for(let i=0;i<40;i++)spawnWild(1);G.fol.x=G.p.x+1.3;G.fol.z=G.p.z;await sim(1.5,1/20)}});
+await ev(async()=>{await goRegion('marais');await go(80,131,.75,{cd:23,cp:.4})});await S();
+await ev(async()=>{await goRegion('cote');await go(130,48,.73,{cd:24,cp:.36})});await S();
+await ev(async()=>{await go(50,116,.42,{cd:22,cp:.45});G.mt=1;poser(50,116);G.p.x=52;G.p.z=122;await sim(1)});await S();
+await ev(async()=>{G.mt=0;await goRegion('volcan');await go(62,82,.9,{cd:22,cp:.45});G.mt=1;G.vol=1;await sim(2)});await S();
+await ev(async()=>{G.mt=G.vol=0;G.L.st={marais:7,cote:7,volcan:6};await go(80,30.5,.72,{cd:20,cp:.42});hud()});await S();
+await ev(async()=>{act();await sim(1.6);let n=0;while(DLG.on&&n++<9){act();await sim(.2)}await until(()=>G.mode==='boss',5);await sim(1.5);lancer();await until(()=>G.bo.fx.length||G.bo.st==='vise',12);await sim(.35)});await S();
+console.log(await ev(()=>JSON.stringify([G.mode,G.bo&&G.bo.rage,G.bo&&G.bo.vie,G.bo&&G.bo.st])));
+await ev(async()=>{G.bo=null;document.querySelector('#boss').hidden=true;G.mode='world';await goRegion('temple');await go(80,49,.8,{cd:24,cp:.34})});await S();
+await ev(async()=>{await goRegion('gel');await go(66,116,.4);for(let k=0;k<60;k++){spawnWild(1)}const w=G.wild.sort((a,b)=>Math.hypot(a.x-66,a.z-116)-Math.hypot(b.x-66,b.z-116))[0];G.wild=G.wild.filter(q=>q===w||Math.hypot(q.x-w.x,q.z-w.z)>2);w.al=2;G.p.x=w.x+3.4;G.p.z=w.z+3;G.p.dir=dirOf(-3.4,-3);await sim(.6);lancer();await sim(.25)});await S();
+await b.close();console.log('erreurs',T.errs.length)})();

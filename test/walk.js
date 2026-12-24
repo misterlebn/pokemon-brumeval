@@ -1,0 +1,9 @@
+(async()=>{const T=await require('./h.js')();const{p,ev,b}=T;
+console.log(await ev(()=>{const flood=()=>{const S=.4,N=400,seen=new Uint8Array(N*N),q=[[190,304]];seen[304*N+190]=1;const O=WORLD;while(q.length){const[i,j]=q.pop();const x=i*S,z=j*S,h0=O.h(x,z);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const u=i+a,v=j+b;if(u<0||v<0||u>=N||v>=N||seen[v*N+u])continue;const X=u*S,Z=v*S;if(O.blocked(X,Z,.28))continue;const dh=O.h(X,Z)-h0;if(dh>.6||dh<-1)continue;seen[v*N+u]=1;q.push([u,v])}}return{at:(x,z,r)=>{for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++)if(Math.hypot(i*S,j*S)<=r&&seen[(Math.round(z/S)+j)*N+Math.round(x/S)+i])return true;return false},n:seen.reduce((a,b)=>a+b,0),seen,N,S}};
+WORLD.fogWall=true;let f=flood();const o=[];o.push('cases '+f.n);for(const n of G.npc)o.push('pnj '+n.k+' '+f.at(n.x,n.z,1.6));for(const k of['foret','lac','ruines']){const s=WORLD['st_'+k];o.push('stele '+k+' '+f.at(s.x,s.z,1.6))}for(const s of STARTERS)o.push(s[0]+' '+f.at(s[1],s[2],1.4));
+o.push('baies '+WORLD.berries.map(b=>f.at(b.x,b.z,1.5)?1:0).join(''));for(const t of WORLD.TALL)o.push('herbes '+t[3]+' '+t[0]+','+t[1]+' '+f.at(t[0],t[1],2.4)+' ');o.push('sommet ferme '+f.at(78,19,2));o.push('ruines '+f.at(129,50,2)+' pont est '+f.at(114,62,1.5));
+window.S1=f;WORLD.fogWall=false;f=flood();o.push('sommet ouvert '+f.at(78,19,2)+' cases '+f.n);
+// carte d'accessibilite
+const c=document.createElement('canvas');c.width=c.height=800;const x=c.getContext('2d');x.drawImage(MAPC,0,0,800,800);x.fillStyle='#ff00ff55';for(let j=0;j<400;j++)for(let i=0;i<400;i++)if(!f.seen[j*400+i])x.fillRect(i*2,j*2,2,2);x.fillStyle='#fff';for(const n of G.npc)x.fillRect(n.x*5-4,n.z*5-4,8,8);window.CC=c.toDataURL('image/jpeg',.85);return o.join('\n')}));
+const d=await ev(()=>CC);require('fs').writeFileSync('/tmp/walk.jpg',Buffer.from(d.split(',')[1],'base64'));
+await b.close()})();

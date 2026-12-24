@@ -1,0 +1,1 @@
+(async()=>{const T=await require('./h.js')({vp:{width:1280,height:720}});const{ev,shot,b}=T;await ev(()=>sim(1.5));await shot('d0');await ev(async()=>{document.querySelector('#bn').click();await sim(3.6);Object.assign(G.f,{intro:1,starter:'p4',o2:1});G.team=[mkC('p4',5)];G.grelots=8;hud();await sim(1)});await shot('d1');await b.close()})();

@@ -1,0 +1,11 @@
+(async()=>{const T=await require('./h.js')({vp:process.argv[2]==='m'?{width:390,height:780}:{width:1280,height:720},touch:process.argv[2]==='m'});const{p,ev,shot,b}=T;
+await ev(async()=>{document.querySelector('#bn').click();await sim(3.6);G.f.intro=1;G.f.starter='p4';G.team=[mkC('p4',8),mkC('pissenplume',6)];G.grelots=8;G.baies=3;hud();G.p.x=60;G.p.z=101;G.fol.x=61;G.fol.z=101;await sim(.3);battle({foes:[mkC('herbelette',12)],wild:1,x:58,z:102});await until(()=>BT.menu)});await shot('c0');
+await ev(async()=>{BT.menu[0].click();await sim(.2)});await shot('c1');
+await ev(async()=>{BT.menu[1].click();await until(()=>QTE.on);await until(()=>QTE.t/QTE.d>.6,5,1/60)});await shot('c2');
+await ev(async()=>{await until(()=>QTE.t/QTE.d>.775,5,1/120);act();await sim(.2,1/60)});await shot('c3');
+await ev(async()=>{await until(()=>document.querySelector('.flo.dmg,.flo.fort,.flo.faible'),6,1/60);await sim(.1,1/60)});await shot('c4');
+await ev(async()=>{await sim(1.6);await until(()=>QTE.on||BT.menu);await sim(.3)});await shot('c5');
+await ev(async()=>{await until(()=>BT.menu);BT.E.c.hp=5;plates();BT.menu.find(b=>b.dataset.v==='acc').click();await until(()=>!document.querySelector('#accw').hidden);await sim(.6)});await shot('c6');
+console.log(await ev(async()=>{G.opt.auto=true;await sim(.1);const t=await until(()=>document.querySelector('#accw').hidden,20,1/90);await sim(.7);return t+' '+document.querySelector('#blog').textContent}));await shot('c7');
+console.log(await ev(async()=>{const t=await until(()=>G.mode==='world',40);await sim(1);return t+' '+JSON.stringify(G.team.map(c=>c.sp+c.lv))}));await shot('c8');
+await b.close();console.log('erreurs',T.errs.length)})();

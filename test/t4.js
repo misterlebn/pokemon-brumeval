@@ -1,0 +1,12 @@
+(async()=>{const T=await require('./h.js')({vp:{width:1280,height:720}});const{p,ev,shot,b}=T;
+await ev(async()=>{document.querySelector('#bn').click();await sim(3.6);Object.assign(G.f,{intro:1,starter:'p7'});G.team=[mkC('p7',9),mkC('p92',8)];G.grelots=8;G.baies=3;hud();window.go=async(x,z,d,tod,s=2.5)=>{G.p.x=x;G.p.z=z;G.p.dir=d;G.fol.x=x-1.2;G.fol.z=z+.7;G.tod=tod;G.wild.length=0;G.grace=9;const c=R.cam;c.tx=x;c.tz=z;c.ty=WORLD.h(x,z)+1;PT.length=0;await sim(s,1/20)}});
+await ev(()=>go(107.6,105.8,1.4,.45));await shot('d0');
+await ev(()=>go(35.4,57.2,3.4,.9));await shot('d1');
+await ev(()=>go(130,52.4,3.0,.72));await shot('d2');
+await ev(()=>go(78,49,3.1,.40));await shot('d3');
+await ev(()=>go(134,40.5,3.1,.40));await shot('d4');
+await ev(()=>go(104.5,65.2,1.5,.31));await shot('d5');
+await ev(()=>go(76,121.6,3.1,.93));await shot('d6');
+await ev(async()=>{WORLD.fogWall=false;G.f.foret=G.f.lac=G.f.ruines=1;await go(78,25,3.1,.80);G.cerfV=1;await sim(.5)});await shot('d7');
+console.log(await ev(()=>[near&&near.t,PT.length,gl.getError()].join()));
+await b.close();console.log('erreurs',T.errs.length)})();

@@ -1,0 +1,3 @@
+(async()=>{const T=await require('./h.js')({vp:{width:1280,height:720}});const{p,ev,shot,b}=T;
+const V=JSON.parse(process.argv[2]);let i=0;for(const v of V){await ev(async v=>{window.camTitle=()=>{const c=R.cam;Object.assign(c,{tx:v.x,tz:v.z,ty:WORLD.ground(v.x,v.z)+(v.y||1.2),dist:v.d,pitch:v.p,yaw:v.w,fov:v.f||.6});R.tod=v.t;FR.fogMul=v.g||.6;FR.foc=.5;FR.cutR=0;const s=Math.sin(v.w),k=Math.cos(v.w),P=(a,b)=>[v.x+k*a+s*b,v.z-s*a+k*b];TI[0]=P(2.3,2.6);TI[1]=P(3.6,2.2);TI[2]=P(.3,-1.6);TI[3]=P(1.2,2.9);FR.bend.push([...TI[0],1,.9],[...TI[1],1.2,.9],[...TI[2],1,.9],[...TI[3],1.1,.9])};await sim(.3)},v);await shot('j'+i++)}
+await b.close()})();

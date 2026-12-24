@@ -1,0 +1,13 @@
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');const fs=require('fs');
+module.exports=async(o={})=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required','--mute-audio']});
+const c=await b.newContext({viewport:o.vp||{width:960,height:540},hasTouch:!!o.touch,isMobile:!!o.touch,deviceScaleFactor:1});const p=await c.newPage();const errs=[];await p.addInitScript(()=>addEventListener('unhandledrejection',e=>console.error('REJET '+(e.reason&&e.reason.stack||e.reason))));p.on('pageerror',e=>{errs.push(e.message);console.log('ERR',e.stack.slice(0,600))});p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')console.log('>',m.text().slice(0,300))});
+await p.addInitScript(()=>{window.requestAnimationFrame=f=>1;});
+if(o.save)await p.addInitScript(s=>localStorage.setItem('brumevalLeg1',s),JSON.stringify(o.save));
+await p.goto('http://127.0.0.1:8902/index.html#shot');await p.waitForFunction("!document.querySelector('#err').hidden||document.querySelector('#tbtn button')",null,{timeout:60000,polling:200});
+const er=await p.evaluate("document.querySelector('#err').hidden?'':document.querySelector('#err').textContent");if(er)console.log('ECHEC',er);
+await p.evaluate(()=>{window.RR=render;window.RL=function(dt){resize();const c=R.cam,W_=WORLD;R.t+=dt;const cp=Math.cos(c.pitch),sp=Math.sin(c.pitch),fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);let eye=[c.tx+fx*cp*c.dist,c.ty+sp*c.dist,c.tz+fz*cp*c.dist];const as=R.w/R.h,fov=as<1?c.fov*1.35:c.fov;const V=M4.look(eye,[c.tx,c.ty,c.tz],[0,1,0]),Pm=M4.persp(fov,as,.4,260);FR.vp=M4.mul(Pm,V);FR.cam=eye;FR.right=[V[0],0,V[8]];FR.toCam=[fx,0,fz];FR.sky=c.pitch<fov/2+.12;FR.D=daylight(R.tod)};
+window.fl=async n=>{for(let i=0;i<(n||12);i++)await 0};
+window.sim=async(s,dt=1/30)=>{window.render=RL;render=RL;for(let t=0;t<s;t+=dt){tick(dt);await fl()}render=RR};
+window.until=async(f,max=60,dt=1/30)=>{render=RL;let t=0;while(t<max&&!f()){tick(dt);await fl();t+=dt}render=RR;return t<max?+t.toFixed(2):-1}});
+const shot=async(n)=>{await p.evaluate(()=>{render=RR;tick(1/60);tick(1/60)});await p.screenshot({path:'/tmp/'+n+'.jpg',type:'jpeg',quality:88,timeout:120000})};
+return{b,p,shot,errs,ev:(f,a)=>p.evaluate(f,a)}};

@@ -1,0 +1,9 @@
+(async()=>{const T=await require('./h.js')({vp:{width:1280,height:720}});const{p,ev,shot,b}=T;
+await ev(async()=>{document.querySelector('#bn').click();await sim(3.6);Object.assign(G.f,{intro:1,starter:'p4',foret:1});G.team=[mkC('beliardent',13),mkC('p92',10),mkC('gresillon',9)];G.box=[mkC('herbelette',5)];for(const k of['beliardent','p4','p92','gresillon','herbelette'])G.own[k]=G.seen[k]=1;G.seen.papillune=G.seen.nenucrabe=1;G.team[1].hp=12;G.grelots=8;G.baies=3;G.opt.auto=true;hud();window.go=async(x,z,d,tod,s=.6)=>{G.p.x=x;G.p.z=z;G.p.dir=d;G.fol.x=x-1.2;G.fol.z=z+.7;G.tod=tod;G.wild.length=0;G.grace=9;const c=R.cam;c.tx=x;c.tz=z;c.ty=WORLD.h(x,z)+1;PT.length=0;await sim(s,1/20)};document.querySelector('#toast').classList.remove('on');
+await go(72,121.4,3.1,.93,1.2)});await shot('f0');
+await ev(()=>{openMenu('equipe')});await shot('f1');await ev(()=>{tab='journal';drawMenu()});await shot('f2');await ev(()=>{tab='carte';drawMenu()});await shot('f3');await ev(()=>{tab='options';drawMenu()});await shot('f4');
+await ev(async()=>{closeMenu();await go(128,58,3,.5)});await shot('f5');
+console.log(await ev(async()=>{battle({foes:[mkC('nenucrabe',8)],wild:1,x:106,z:116});await until(()=>BT.menu);BT.E.c.hp=6;BT.menu.find(b=>b.dataset.v==='acc').click();await until(()=>!document.querySelector('#accw').hidden);return JSON.stringify(G.grelots)}));
+const r=await ev(async()=>{const o=[];o.push(await until(()=>document.querySelector('#accw').hidden,20,1/90));await sim(.55);return o.join()+document.querySelector('#blog').textContent});console.log(r);await shot('f6');
+console.log(await ev(async()=>{const t=await until(()=>G.mode==='world',40);await sim(1);return t+JSON.stringify([G.team.map(c=>c.sp+c.lv),G.box.length,G.own])}));await shot('f7');
+await b.close();console.log('erreurs',T.errs.length)})();

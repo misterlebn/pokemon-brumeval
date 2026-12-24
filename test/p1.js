@@ -1,0 +1,14 @@
+(async()=>{const T=await require('./h.js')({vp:{width:1280,height:720}});const{p,ev,shot,b}=T;
+await ev(()=>sim(1.5));await shot('a0');
+await ev(async()=>{window.talkAll=async()=>{let n=0;while(DLG.on&&n<60){act();await sim(.15);n++}};document.querySelector('#bn').click();await sim(3.6);G.p.x=74.9;G.p.z=121.2;await sim(.5);act();await sim(3)});await shot('a1');
+await ev(async()=>{await talkAll();await sim(.5);G.p.x=78.9;G.p.z=120.4;await sim(.6)});await shot('a2');
+await ev(async()=>{act();await sim(.4);await talkAll();await sim(.5);CHO.f(0);await sim(1.5);await talkAll();await sim(.5);G.p.x=60;G.p.z=101;G.p.dir=-1.2;G.fol.x=61.2;G.fol.z=101.5;G.wild.length=0;G.grace=60;for(let i=0;i<60;i++)spawnWild(1);await sim(1.5);const w=G.wild[0];G.p.x=w.x+2;G.p.z=w.z+1.4;await sim(.5);document.querySelector('#toast').classList.remove('on')});await shot('a3');
+console.log(await ev(()=>G.wild.map(w=>SP[w.sp].n+w.lv).join()+' | '+JSON.stringify(G.team)));
+await ev(async()=>{G.opt.auto=true;battle({foes:[mkC('p25',5)],wild:1,x:58,z:102});await until(()=>BT.menu)});await shot('a4');
+await ev(async()=>{BT.menu[0].click();await sim(.2)});await shot('a5');
+await ev(async()=>{BT.menu[1].click();await until(()=>BT.menu,30);BT.E.c.hp=3;BT.menu.find(b=>b.dataset.v==='acc').click();await until(()=>!document.querySelector('#accw').hidden);await sim(.35)});await shot('a6');
+console.log(await ev(async()=>{const t=await until(()=>G.mode==='world',60);await sim(.5);openMenu('equipe');return t+' '+G.team.map(c=>c.sp+c.lv)}));await shot('a7');
+await ev(()=>{for(const k of ORDER.slice(0,30))G.own[k]=G.seen[k]=1;tab='journal';drawMenu()});await shot('a8');
+await ev(async()=>{closeMenu();G.f.foret=G.f.lac=1;G.p.x=131.2;G.p.z=51;G.team=[mkC('p3',24),mkC('p6',24),mkC('p130',22)];await sim(1);act();await sim(3)});await shot('a9');
+await ev(async()=>{await talkAll();await sim(.6);CHO.f(0);await until(()=>BT.menu)});await shot('a10');
+await ev(async()=>{BT.on=false;});await b.close();console.log('erreurs',T.errs.length)})();
