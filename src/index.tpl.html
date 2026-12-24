@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Pokémon Brumeval</title>
-<meta name="claude:search" content="Pokémon Brumeval, version perso : un fan game Pokémon en 2,5D, jouable dans le navigateur. On explore une vallée en relief avec hautes herbes, lac, forêt et ruines, on affronte et on capture 493 Pokémon, avec captures en temps réel, recherches de Pokédex, Barons, missions et montures, dans l'esprit de Légendes Pokémon : Arceus. Cycle jour et nuit, combats au bon timing, musique générée. RPG de collection de monstres.">
+<title>Pokémon : L'Éveil des Monarques</title>
+<meta name="claude:search" content="Pokémon : L'Éveil des Monarques, version perso : un fan game Pokémon en 2,5D, jouable dans le navigateur. On explore une vallée en relief avec hautes herbes, lac, forêt et ruines, on affronte et on capture 493 Pokémon, avec captures en temps réel, recherches de Pokédex, Barons, missions et montures, dans l'esprit de Légendes Pokémon : Arceus. Cycle jour et nuit, combats au bon timing, musique générée. RPG de collection de monstres.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;600&display=swap">
 <style>
@@ -28,11 +28,11 @@ small{font-size:14px;opacity:.85}
 #fl{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}.flo{position:absolute;left:0;top:0;font-weight:800;font-size:28px;white-space:nowrap;text-shadow:0 2px 0 var(--ink),0 0 10px #000a}
 .flo.fort{font-size:50px;color:#ffd76b}.flo.dmg{font-size:39px}.flo.faible{font-size:28px;color:#c6d0cc}.flo.ft2{font-size:20px;color:#ffd76b}.flo.ft3{font-size:18px;color:#c6d0cc}.flo.ok{color:var(--gla)}.flo.per{color:var(--saf);font-size:33px}.flo.ex{font-size:52px;color:#ffd76b}
 #title{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,5vw,72px);background:radial-gradient(120% 95% at 0% 100%,#0c1b18f0 0,#0c1b18a6 42%,#0c1b1800 78%)}
-#title h1{font:600 clamp(84px,15vw,190px)/.8 "Grenze Gotisch",Georgia,serif;margin-left:-.03em;text-shadow:0 6px 40px #0008}
-#title .pk{display:block;font-size:.42em;line-height:1;color:#ffcb3d;margin:0 0 .12em .06em}#title p{max-width:35em;font-size:19px;margin:20px 0 22px}#title .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}#title button{font-size:20px;padding:12px 26px}#title .pri{background:var(--saf);color:var(--ink)}#title .pri:hover,#title .pri:focus-visible{background:var(--bone)}
+#title h1{font:600 clamp(50px,9.4vw,124px)/.86 "Grenze Gotisch",Georgia,serif;margin-left:-.03em;text-shadow:0 6px 40px #0008}
+#title .nb{white-space:nowrap}#title .pk{display:block;font-size:.42em;line-height:1;color:#ffcb3d;margin:0 0 .42em .06em}#title p{max-width:35em;font-size:19px;margin:20px 0 22px}#title .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}#title button{font-size:20px;padding:12px 26px}#title .pri{background:var(--saf);color:var(--ink)}#title .pri:hover,#title .pri:focus-visible{background:var(--bone)}
 #load{width:min(420px,70vw);height:8px;border-radius:5px;background:#fff2;overflow:hidden}#load b{display:block;height:100%;width:0;background:var(--gla)}#err{color:#ffb4a4;max-width:46em;white-space:pre-wrap}
 </style>
-<section id="title"><h1><span class="pk">Pokémon</span>Brumeval</h1><p id="tag">Une vallée fermée par la brume, cinq régions à explorer, des Monarques en furie et 493 Pokémon cachés dans les hautes herbes.</p><div class="row" id="tbtn"><div id="load"><b></b></div><small id="lt">Les créatures se réveillent</small></div><p id="err" hidden></p></section>
+<section id="title"><h1><span class="pk">Pokémon</span>L'Éveil <span class="nb">des Monarques</span></h1><p id="tag">Une vallée fermée par la brume, cinq régions à explorer, des Monarques en furie et 493 Pokémon cachés dans les hautes herbes.</p><div class="row" id="tbtn"><div id="load"><b></b></div><small id="lt">Les créatures se réveillent</small></div><p id="err" hidden></p></section>
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;z-index:4;transition:opacity .3s}.fight #hud,.cine #hud{opacity:0}
 #goal{position:absolute;left:18px;top:16px;max-width:min(400px,calc(100vw - 190px));background:var(--pan);border-radius:8px;padding:9px 15px;border-left:0;font-weight:700}#goal small{display:block;color:var(--saf);opacity:1;font-weight:700}
@@ -83,7 +83,7 @@ small{font-size:14px;opacity:.85}
 @media(prefers-reduced-motion:reduce){#ban.on,#fin{animation-duration:3s}}
 </style>
 <div id="menu" hidden><div id="mtabs"><button data-t="equipe">Équipe</button><button data-t="journal">Pokédex</button><button data-t="missions">Missions</button><button data-t="atelier">Atelier</button><button data-t="carte">Carte</button><button data-t="options">Options</button><button id="mclose">Fermer</button></div><div id="mbody"></div></div>
-<div id="fin" hidden><h2>Brumeval</h2><p>La brume s'est levée. Merci d'avoir joué.</p></div>
+<div id="fin" hidden><h2>L'Éveil des Monarques</h2><p>La brume s'est levée. Merci d'avoir joué.</p></div>
 <!--SCRIPTS-->
 </body>
 </html>
