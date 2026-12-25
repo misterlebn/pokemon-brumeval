@@ -2,7 +2,7 @@
 const DRL={};
 function drLit(k){if(k==='rival')k=PF[ge()].r;const F=DRF[k];if(!F)return null;if(DRL[k])return DRL[k];const L=DRL[k]={id:'dr_'+k,w:F[0],h:F[1],c:1,F:{},ok:0,im:null},im=new Image();im.onload=()=>{L.im=im;L.ok=1};im.onerror=()=>{L.ok=-1};im.src='data:image/webp;base64,'+F[2];return L}
 /* vrai si le grand sprite est affiche ; sinon le combat garde le petit */
-function drFace(k,x,z,o={}){if(!CBN())return false;const L=drLit(k);if(!L||L.ok<1)return false;return cbAff('drE',L,0,{x,y:hy(x,z)-.02,z,view:0,fr:0,flip:false,s:.96,sq:1+.007*Math.sin(G.t*1.9),lean:.008*Math.sin(G.t*.9),em:1})}
+function drFace(k,x,z,o={}){if(!CBN())return false;const L=drLit(k);if(!L||L.ok<1)return false;return cbAff('drE',L,0,{x,y:hy(x,z)-.02,z,view:0,fr:0,flip:false,s:.96*(L.id==='dr_h_m'?1.2:1),sq:1+.007*Math.sin(G.t*1.9),lean:.008*Math.sin(G.t*.9),em:1})}
 /* le dos du joueur : en bas a gauche, le temps d'envoyer le premier Pokemon */
 const DOS={im:{},c:null,on:0};
 {const c=document.createElement('canvas');c.id='dosj';c.width=c.height=80;c.hidden=true;document.body.append(c);DOS.c=c;document.head.insertAdjacentHTML('beforeend','<style>#dosj{position:fixed;left:5vw;bottom:0;width:min(46vh,62vw);height:min(46vh,62vw);image-rendering:pixelated;z-index:4;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 1.6vh #0006)}#dosj[hidden]{display:none}@media(orientation:portrait){#dosj{left:0;bottom:24vh}}</style>')}

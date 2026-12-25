@@ -17,7 +17,7 @@ def rogne(im):  # planches 80 px -> 64 px, pour garder la meme taille de personn
     return q
 T=dict(o_bleu='trchar010',o_vert='trchar011',o_jaune='trchar012',o_blanc='traveller_hoenn',o_or='traveller_johto',o_neige='traveller_kalos',o_leaf='trainer_POKEMONTRAINER_Leaf',o_rival='trchar004',o_kimono='BW_kimono',o_karate='BWBlackbelt')
 V=dict(v_garcon='BWBoy',v_fillette='BWGirl',v_homme='BWMan1',v_dame='BWLady',v_monsieur='BWGentleman',v_mamie='BWOldWoman',v_burt='BWBurt',v_guitare='BWGuitarist_male',v_danse='BWDancer',v_ombrelle='BWParasolLady',v_ecoliere='BWSchoolKid_female',v_ecolier='BWSchoolKid_male',morgane='BW_Sabrina')
-N=dict(h_f='traveller_alola',h_m='traveller_sinnoh',jeannine='jeannine',inezia='inezia',bardane='bardane',sandra='BW_Clair',carolina='carolina',goyah='goyah',firmin='BWJanitor',e_combat='BWBattleGirl',e_insecte='BWBugCatcher_male',e_riche='BWRichboy',e_montagne='BWHiker',e_feu='BWPyro',e_sac='BWBackpacker_male',o_guilde='traveller_unova')
+N=dict(h_f='traveller_alola',h_m='traveller_sinnoh',jeannine='jeannine',inezia='inezia',bardane='bardane',sandra='BW_Clair',carolina='carolina',goyah='goyah',firmin='BWJanitor',e_combat='BWBattleGirl',e_insecte='BWBugCatcher_male',e_riche='BWRichboy',e_montagne='BWHiker',e_feu='BWPyro',e_sac='BWBackpacker_male',o_guilde='traveller_unova',noe='noe')
 for k,f in {**T,**V,**N}.items():sheet(k,rogne(C(f)),'h')
 # objets de jardin
 def un(im,S=64,cols=4):
