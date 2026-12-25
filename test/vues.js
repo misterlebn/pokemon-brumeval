@@ -1,0 +1,4 @@
+// vues en jeu : node test/vues.js nom reg:x,z[,dist,pitch,yaw,tod] ...
+(async()=>{const T=await require('./h.js')({vp:{width:960,height:540}});const{ev,b,shot}=T;await ev(async()=>{document.querySelector('#bn').click();await sim(1);Object.assign(G.f,{intro:1,starter:'p4',o2:1});G.team=[mkC('p6',60)];G.grace=99;document.querySelector('#hud').hidden=true});
+const n=process.argv[2];let i=0;for(const a of process.argv.slice(3)){const[id,p]=a.split(':'),q=p.split(',').map(Number);await ev(async([id,q])=>{if(WORLD.id!==id)await goRegion(id);poser(q[0],q[1]);G.wild.length=0;await sim(.3);G.mode='world';G.tod=q[5]||.45;G.camO={x:q[0],z:q[1],d:q[2]||16,p:q[3]||.5,y:1,yaw:q[4]||0};await sim(2.5);window.RAF=1},[id,q]);await ev(()=>new Promise(r=>setTimeout(r,500)));await shot(n+i++)}
+console.log(i,'vues, erreurs',T.errs.length,await ev(()=>WORLD.decor.length));await b.close()})();

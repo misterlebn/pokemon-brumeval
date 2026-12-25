@@ -2,7 +2,7 @@
 
 Aventure en 2,5D sur navigateur (WebGL 2) : 6 régions en 3D, personnages en pixels, 493 Pokémon, captures en exploration, Barons, Monarques, missions, atelier et montures.
 
-Jouer : ouvrir `index.html` dans un navigateur récent. Un seul fichier, aucune installation. Version V00.04. Anciennement « Pokémon Brumeval ».
+Jouer : ouvrir `index.html` dans un navigateur récent. Un seul fichier, aucune installation. Version V00.05. Anciennement « Pokémon Brumeval ».
 
 En ligne : https://misterlebn.github.io/pokemon-eveil-des-monarques/
 

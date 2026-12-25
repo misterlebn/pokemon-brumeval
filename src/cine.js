@@ -32,7 +32,7 @@ function artifice(x,y,z){const c=pick([[2.2,.6,.4],[2.1,1.6,.4],[.5,1.7,2.2],[1.
 const bandes=v=>{document.body.classList.toggle('film',v);$('#cine').hidden=!v};
 function film(L,o={}){return new Promise(r=>{const keep={fw:WORLD.fogWall};G.mode='cine';G.camO=null;Object.assign(CI,{on:true,L,i:-1,t:0,sh:null,shk:0,fx:[],o,res:ok=>{if(!CI.on)return;CI.on=false;CI.sh=null;degager();LIGHTS.length=0;R.flash=0;R.cam.sx=R.cam.sy=0;WORLD.fogWall=keep.fw;PT.length=0;AU.joue(null);$('#gen').hidden=true;$('#logo').classList.remove('on');$('#cap').classList.remove('on');bandes(false);$('#noir').style.opacity=1;r(ok)}});for(const k of o.pre||[])needS(k);bandes(true);$('#noir').style.opacity=1;$('#cap').textContent='';plan(0)})}
 /* degage le decor entre la camera et le sujet, le temps d'un plan */
-function degager(S){for(const d of CI.off||[])d.off=0;CI.off=[];if(!S||!S.net)return;for(const q of[S.a,S.b||S.a]){const D=q[3]*(haut()&&S.pz||1),ex=Math.sin(q[5])*D,ez=Math.cos(q[5])*D;for(const d of WORLD.decor){if(d.off)continue;const dx=d.x-q[0],dz=d.z-q[1],u=(dx*ex+dz*ez)/(ex*ex+ez*ez);if(u<.12||u>1.15)continue;if(Math.hypot(dx-ex*u,dz-ez*u)<S.net){d.off=1;CI.off.push(d)}}}}
+function degager(S){for(const d of CI.off||[])d.off=0;CI.off=[];if(!S||!S.a)return;const net=S.net||2.2;for(const q of[S.a,S.b||S.a]){const D=q[3]*(haut()&&S.pz||1),ex=Math.sin(q[5])*D,ez=Math.cos(q[5])*D;for(const d of WORLD.decor){if(d.off)continue;const dx=d.x-q[0],dz=d.z-q[1],u=(dx*ex+dz*ez)/(ex*ex+ez*ez);if(u<.12||u>1.5)continue;if(Math.hypot(dx-ex*u,dz-ez*u)<net){d.off=1;CI.off.push(d)}}}}
 function plan(i){const S=CI.L[i];degager(S);if(!S)return CI.res(true);CI.i=i;CI.t=0;CI.sh=S;CI.cp=null;CI.vu={};if(!S.garde)PT.length=0;if(S.mus!==undefined)AU.joue(S.mus);S.in&&S.in()}
 const passer=()=>{if(CI.on){AU.s('ui');CI.res(false)}};
 const une=(k,f)=>{if(!CI.vu[k]){CI.vu[k]=1;f()}};
@@ -98,7 +98,7 @@ const jouerIntro=()=>film(INTRO(),{pre:preIntro}),jouerFin=s=>film(FINAL(s),{pre
 addEventListener('keydown',e=>{if(!CI.on||e.repeat)return;if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();passer()}else if(e.code==='Space'||e.code==='Enter'){const b=$('#skip');if(document.activeElement!==b){e.preventDefault();b.focus()}}},true);
 $('#skip').onclick=passer;
 /* ---- ecran titre ---- */
-const VT='V00.04',MT=['p452','p130','p467','p473'];let ttM=0,ttI=0;
+const VT='V00.05',MT=['p452','p130','p467','p473'];let ttM=0,ttI=0;
 function titreFond(){const T=12,t=G.t,i=Math.floor(t/T)%4,u=t%T,k=MT[i],X=innerWidth<innerHeight?62:76.5,Z=62,r=ez(cl(u/2.6,0,1))*(1-ez(cl((u-T+1.6)/1.6,0,1)));needS(MT[(i+1)%4]);drawEnt0(k,X,Z,.25,0,{s:5.6,up:mix(-13,-.4,r)+.12*Math.sin(t*1.1),tint:[.17,.10,.24],sq:1+.008*Math.sin(t*1.3)});if(ttI!==i){ttI=i;R.flashC=[.75,.55,1];R.flash=.16}}
 const camTitle0=camTitle;camTitle=function(dt){CI.dt=dt;camTitle0(dt);const c_=R.cam;c_.pitch=.03;c_.ty+=.8;if(innerWidth<innerHeight){c_.dist*=1.3;c_.ty-=4.2;c_.pitch=.03+4/c_.dist;c_.tx+=.7}R.tod=.762;FR.foc=1.15;LIGHTS.length=0;const X=innerWidth<innerHeight?67:86,Z=59;faille(X,hy(70,62)+1,Z,14,.5+.12*Math.sin(G.t*.8),dt)};
 function carteSv(s){const L=s.L||{},n=Object.keys(s.own||{}).length,m=Math.floor((s.played||0)/60),reg=REG[L.reg||'clairval'].n;let r=0;while(r<10&&(L.rp||0)>=RANG[r+1])r++;return`<div class="tsv"><div><b>${reg}</b><span>Étoile ${r}</span><span>${n} Pokémon sur ${ORDER.length}</span><span>${m>59?Math.floor(m/60)+' h ':''}${m%60} min</span></div><div class="teq">${s.team.map(c=>`<img src="${portrait(spk(c),96)}" alt="${SP[c.sp].n}">`).join('')}</div></div>`}
