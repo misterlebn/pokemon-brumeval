@@ -92,10 +92,14 @@ function poser(x,z){if(!isFinite(x+z)){[x,z]=WORLD.C.start}let k=0,X=x,Z=z;while
 const mtMode=()=>{if(!G.mt)return;const m=G.L.mounts;return G.vol?'vol':m.surf?'surf':undefined};
 /* un Pokemon de l'equipe du bon type, sinon celui que le Monarque a confie */
 const allie=(T,d)=>{const c=G.team.find(c=>c.hp>0&&(T.includes(SP[c.sp].t)||T.includes(SP[c.sp].t2)));return c?[spk(c),SP[c.sp].n,d[2]]:d};
-function mtSp(){if(G.vol)return allie(['vol'],CREW.vol);return G.ms||WORLD.h(G.p.x,G.p.z)<-.05?allie(['eau'],CREW.surf):CREW.cerf}
+/* qui peut porter le joueur : de vrais voleurs, des silhouettes humaines, des Pokemon Eau qui ne volent pas */
+const ens=s=>new Set(s.split(' ').map(n=>'p'+n)),VOLEURS=ens('6 16 17 18 21 22 41 42 83 142 144 145 146 149 163 164 169 176 178 198 225 227 249 250 276 277 333 334 357 373 384 396 397 398 426 430 441 468'),GRIMPEURS=ens('56 57 62 64 65 66 67 68 96 97 106 107 122 124 125 126 150 214 237 256 257 281 282 287 289 296 297 302 307 308 386 391 392 424 447 448 453 454 466 467 475'),NAGE0=ens('129 349 283');
+const PEUT={vol:k=>VOLEURS.has(k),grimpe:k=>GRIMPEURS.has(k),surf:k=>{const s=SP[k];return(s.t==='eau'||s.t2==='eau')&&s.t!=='vol'&&s.t2!=='vol'&&!NAGE0.has(k)}};
+const porteur=q=>{const c=G.team.find(c=>c.hp>0&&PEUT[q](c.sp));return c?[spk(c),SP[c.sp].n,CREW[q][2],1]:CREW[q]};
+function mtSp(){if(G.gr)return G.gr;if(G.vol)return porteur('vol');return G.ms||WORLD.h(G.p.x,G.p.z)<-.05?porteur('surf'):CREW.cerf}
 function monter(){if(G.mode!=='world')return;if(!G.L.mounts.cerf){toast('Tu n\'as pas encore de monture. Apaise un Monarque pour en obtenir une.');return}if(G.mt){if(WORLD.blocked(G.p.x,G.p.z,.28)){toast('Impossible de descendre ici.');return}G.mt=0;G.vol=0;G.ms=0;AU.s('pas')}else{if(G.sa||G.ro>0)return;G.mt=1;G.acc=0;AU.s('vent')}}
-function heroDraw(p,br){const s=G.sa,sy=s?Math.max(0,s.y-hy(p.x,p.z)):0;if(!G.mt){const ro=G.ro>0;drawEnt(ro||G.run&&p.mv>4?'herorun':'hero',p.x,p.z,ro?p.dir+(1-G.ro/.42)*TAU:p.dir,s?1:p.an,{sq:br*(ro?.62:G.sneak?.72:s?1.05:1),s:1.04,up:sy+(ro?.12:0)});return}
- const m=mtSp()[0],a=lazyA(m),v=G.vol?2.3+.15*Math.sin(G.t*2):0;G.va=mix(G.va||0,v,.08);const b=Math.abs(Math.sin(p.an*.5))*Math.min(1,p.mv*.12)*.12,k=cl(1.75/(a?a.H:1.4),1.3,2.5);drawEnt(m,p.x,p.z,p.dir,p.an,{s:k,up:G.va+b+sy});const H=(a?a.H:1.4)*k;drawEnt('hero',p.x+Math.sin(R.cam.yaw)*.05,p.z+Math.cos(R.cam.yaw)*.05,p.dir,0,{s:.80,up:G.va+b+sy+H*.52})}
+function heroDraw(p,br){const s=G.sa,sy=s?Math.max(0,s.y-hy(p.x,p.z)):0;if(!G.mt&&!G.gr){const ro=G.ro>0;drawEnt(ro||G.run&&p.mv>4?'herorun':'hero',p.x,p.z,ro?p.dir+(1-G.ro/.42)*TAU:p.dir,s?1:p.an,{sq:br*(ro?.62:G.sneak?.72:s?1.05:1),s:1.04,up:sy+(ro?.12:0)});return}
+ const m=mtSp()[0],a=lazyA(m),v=G.vol?2.3+.15*Math.sin(G.t*2):0;G.va=mix(G.va||0,v,.08);const b=Math.abs(Math.sin(p.an*.5))*Math.min(1,p.mv*.12)*.12,k=cl(1.75/(a?a.H:1.4),1.3,2.5);drawEnt(m,p.x,p.z,p.dir,p.an,{s:k,up:G.va+b+sy});const H=(a?a.H:1.4)*k;drawEnt('hero',p.x+Math.sin(R.cam.yaw)*.05,p.z+Math.cos(R.cam.yaw)*.05,p.dir,0,{s:.80,up:G.va+b+sy+H*(G.gr?.3:.52)})}
 const lazyA=k=>ASSETS[k]||needS(k);
 /* ---- lancer de Ball ---- */
 const BM={poke:1,super:1.55,hyper:2.3,master:99},BA={poke:'ball',super:'ball2',hyper:'ball3',master:'ball3'};

@@ -27,6 +27,7 @@ for a,b in[("x.drawImage(MAPC,-p.x*2,-p.z*2)","x.drawImage(MAPC,-p.x*2,-p.z*2,32
  ("<p><kbd>C</kbd> marcher sans bruit</p>","<p><kbd>Espace</kbd> agir, ou sauter s'il n'y a rien à côté</p><p><kbd>X</kbd> rouler</p><p><kbd>C</kbd> s'accroupir, ou marcher normalement</p>"),
  ("<p><kbd>B</kbd> lancer une baie</p>","<p><kbd>B</kbd> lancer une baie, <kbd>T</kbd> en changer</p>"),
  ("<p><kbd>Espace</kbd> parler, cueillir, valider</p>","<p><kbd>Souris</kbd> vise le Pokémon le plus proche du curseur</p>"),
- ("G.mt=0;G.vol=0;poser(WORLD.C.start[0],WORLD.C.start[1]);G.wild.length=0;closeMenu()","G.mt=G.vol=G.ms=0;G.cc=null;poser(WORLD.C.start[0],WORLD.C.start[1]);G.wild.length=0;closeMenu()")]:
+ ("G.mt=0;G.vol=0;poser(WORLD.C.start[0],WORLD.C.start[1]);G.wild.length=0;closeMenu()","G.mt=G.vol=G.ms=0;G.cc=null;poser(WORLD.C.start[0],WORLD.C.start[1]);G.wild.length=0;closeMenu()"),
+ ("if(c0&&!G.mt&&!G.bo)","if(c0&&!G.mt&&!G.bo&&!G.gr)")]:
     assert g.count(a)==1,a;g=g.replace(a,b)
 open('/home/claude/bvl/src/game.js','w',encoding='utf8').write(g)
