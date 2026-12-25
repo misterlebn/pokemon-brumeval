@@ -24,6 +24,7 @@ def teinte(im):
     p=peau[...,None];o=o*(1-p)+rgb*np.array([.985,.965,.94],np.float32)*p
     a[...,:3]=np.clip(o*255+.5,0,255).astype(np.uint8);return Image.fromarray(a)
 if __name__=='__main__':
+    from palettes import habille
     n=0
     for f in('assets','sprites2','sprites3'):
         t=open(f'brut/{f}.js',encoding='utf8').read()
@@ -32,7 +33,7 @@ if __name__=='__main__':
             if m[1]=='t_bati':
                 import tuiles;b=io.BytesIO();tuiles.atlas(Image.open(io.BytesIO(base64.b64decode(m[2])))).save(b,'WEBP',lossless=False,quality=90,method=6,alpha_quality=100);return f'"t_bati":{{"a":"data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}"'
             if non(m[1]):return m[0]
-            b=io.BytesIO();teinte(Image.open(io.BytesIO(base64.b64decode(m[2])))).save(b,'WEBP',lossless=True,method=6,exact=False);n+=1
+            q=Image.open(io.BytesIO(base64.b64decode(m[2])));b=io.BytesIO();habille(q,m[1],'m',teinte(q),4,4).save(b,'WEBP',lossless=True,method=6,exact=False);n+=1
             return f'"{m[1]}":{{"a":"data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}"'
         open(f'src/{f}.js','w',encoding='utf8').write(re.sub(r'"(\w+)":\{"a":"data:image/webp;base64,([^"]+)"',r,t))
     print(n,'personnages teints')
