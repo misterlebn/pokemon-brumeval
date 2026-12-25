@@ -21,7 +21,8 @@ R("const n=b.foes.find(c=>c.hp>0);if(!n){out='win';break}G.seen[n.sp]=1;await sa
 R("if(!G.team.some(c=>c.hp>0)){out='ko';break}await swap(true)}}","if(!G.team.some(c=>c.hp>0)){out='ko';break}await swap(true);if(b.arr){b.arr=0;await arrive(E,A)}}}")
 i=s.index("   for(const[l,k]of SP[c.sp].m)if(l===c.lv&&!c.mv.includes(k)&&!act)appr(c,k);");j=s.index("   const ev=SP[c.sp].evo;",i)
 s=s[:i]+"   for(const[l,k]of SP[c.sp].m)if(l===c.lv&&!c.mv.includes(k)){const o=appr(c,k);if(act&&o!=='peut')await say(`${SP[c.sp].n} apprend ${MV[k].n}${o&&o!=='plus'?' à la place de '+o:''} !`,1.1)}\n"+s[j:]
-R("const x=Math.round(base*(act?1:.8)*(foe.al?1.8:1));","const x=Math.round(base*(act?1:.8)*(foe.al?1.8:1)*(c.it==='oeuf'?1.4:1));")
+R("const base=Math.round((8+foe.lv*7.2)*(BT.tr?1.35:1)*(BT.boss?2.2:1));","const base=(BT.tr?1.35:1)*(BT.boss?2.2:1);")
+R("const x=Math.round(base*(act?1:.8)*(foe.al?1.8:1));","const x=xpGain(foe.lv,c.lv,base*(act?1:.8)*(foe.al?1.8:1)*(c.it==='oeuf'?1.4:1));")
 R("await say(`${n} dort profondément.`,.9)","fxMal(a,'dodo');await say(`${n} dort profondément.`,.9)")
 R("await say(`${n} est figé et ne peut pas bouger.`,1)","fxMal(a,'fige');await say(`${n} est figé et ne peut pas bouger.`,1)")
 R("await say(`${n} est paralysé, il n'arrive pas à attaquer !`,.9)","fxMal(a,'para');await say(`${n} est paralysé, il n'arrive pas à attaquer !`,.9)")
@@ -29,6 +30,9 @@ R("const br=has(a,'brule');if(br&&a.c.hp>0){","const br=has(a,'brule');if(br&&a.
 R("async function faint(a){AU.s('ko');","async function faint(a){AU.s('ko');AU.cri(a.c.sp,{bas:1});")
 R("for(const[l,k]of SP[nw].m)if(l<=c.lv&&!c.mv.includes(k)&&c.mv.length<4)c.mv.push(k);","c.me=[...new Set([...(c.me||[]),...c.mv])];for(const[l,k]of SP[nw].m)if(l<=c.lv&&!c.mv.includes(k)&&c.mv.length<4)c.mv.push(k);")
 R("needS(a.c.sp).H+","hautB(a)+")
+R("drawEnt('hero',s.hx,s.hz,s.hd,0,{s:1.04,sq:1+.006*Math.sin(G.t*2.4)});if(s.tr)drawEnt(","if(!CBN())drawEnt('hero',s.hx,s.hz,s.hd,0,{s:1.04,sq:1+.006*Math.sin(G.t*2.4)});if(s.tr)drFace(s.tr.k,s.tx,s.tz)||drawEnt(")
+R("$('#blog').classList.remove('on');for(const w of G.wild)w.gone=1;","$('#blog').classList.remove('on');dosEntre();for(const w of G.wild)w.gone=1;")
+R("const first=G.team.find(c=>c.hp>0);await enter(b.A,first);","const first=G.team.find(c=>c.hp>0);await dosLance();await enter(b.A,first);")
 R("drawEnt(spk(a.c),a.x+a.ox,a.z+a.oz,a.dir,a.an||0,{s:sz,up:fl+(a.up||0),sq:(a.sq||1)*(1+.018*Math.sin(G.t*2.8+a.o)),lean:a.lean||0,em:a.fl>0?-Math.min(1,a.fl*5):a.em||1});","const oo={s0:(a.sc===undefined?1:a.sc)*(a.boss?1.25:1)*(a.c.al?1.3:1),up:fl+(a.up||0),sq:a.sq||1,lean:a.lean||0,em:a.fl>0?-Math.min(1,a.fl*5):a.em||1};if(!cbDraw(a===s.A?'A':'E',a,oo))drawEnt(spk(a.c),a.x+a.ox,a.z+a.oz,a.dir,a.an||0,Object.assign(oo,{s:sz,sq:oo.sq*(1+.018*Math.sin(G.t*2.8+a.o))}));")
 R("b.tr=o.tr||null;b.foes=o.foes;","b.tr=o.tr||null;b.foes=o.foes;cbPrep(o.foes);")
 R("await arrive(b.vA=b.A,b.E);await arrive(b.E,b.A);","if(o.apres)await o.apres(b);await arrive(b.vA=b.A,b.E);await arrive(b.E,b.A);")
@@ -36,4 +40,7 @@ open(D,'w',encoding='utf8').write(s)
 s=open(D,encoding='utf8').read();R("const say=async(","let say=async(");open(D,'w',encoding='utf8').write(s)
 
 g='/home/claude/bvl/src/game.js';q=open(g,encoding='utf8').read();a="p=G.mode==='boss'?.72:G.cp"
-assert q.count(a)==1;open(g,'w',encoding='utf8').write(q.replace("drawEnt(n.k,n.x,n.z,n.dir,0,{s:1.02,","drawEnt(n.k,n.x,n.z,n.dir,n.riv||n.bal?n.an||0:0,{s:1.02*(n.sc===undefined?1:n.sc),").replace("['sec','Secousses de caméra'],","['sec','Secousses de caméra'],['anime','Sprites animés en combat'],").replace("opt:{son:true,","opt:{anime:true,son:true,").replace(a,"p=G.mode==='boss'?(G.bp||.72):G.cp"))
+assert q.count(a)==1;open(g,'w',encoding='utf8').write(q.replace("drawEnt(n.k,n.x,n.z,n.dir,0,{s:1.02,","drawEnt(n.k,n.x,n.z,n.dir,n.riv||n.bal?n.an||0:0,{s:1.02*(n.sc===undefined?1:n.sc),").replace("['sec','Secousses de caméra'],","['sec','Secousses de caméra'],['anime','Sprites animés en combat'],['voix','Voix du début du jeu'],").replace("opt:{son:true,","opt:{anime:true,voix:true,son:true,").replace(a,"p=G.mode==='boss'?(G.bp||.72):G.cp"))
+
+m='/home/claude/bvl/src/main.js';q=open(m,encoding='utf8').read();a='jouerIntro().then(depart)'
+assert q.count(a)==1;open(m,'w',encoding='utf8').write(q.replace(a,'accueil().then(()=>jouerIntro()).then(depart)'))

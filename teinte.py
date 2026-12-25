@@ -29,6 +29,8 @@ if __name__=='__main__':
         t=open(f'brut/{f}.js',encoding='utf8').read()
         def r(m):
             global n
+            if m[1]=='t_bati':
+                import tuiles;b=io.BytesIO();tuiles.atlas(Image.open(io.BytesIO(base64.b64decode(m[2])))).save(b,'WEBP',lossless=False,quality=90,method=6,alpha_quality=100);return f'"t_bati":{{"a":"data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}"'
             if non(m[1]):return m[0]
             b=io.BytesIO();teinte(Image.open(io.BytesIO(base64.b64decode(m[2])))).save(b,'WEBP',lossless=True,method=6,exact=False);n+=1
             return f'"{m[1]}":{{"a":"data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}"'
