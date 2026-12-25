@@ -28,8 +28,12 @@ R("await say(`${n} est paralysé, il n'arrive pas à attaquer !`,.9)","fxMal(a,'
 R("const br=has(a,'brule');if(br&&a.c.hp>0){","const br=has(a,'brule');if(br&&a.c.hp>0){fxMal(a,br.n==='Empoisonné'?'poison':'brule');")
 R("async function faint(a){AU.s('ko');","async function faint(a){AU.s('ko');AU.cri(a.c.sp,{bas:1});")
 R("for(const[l,k]of SP[nw].m)if(l<=c.lv&&!c.mv.includes(k)&&c.mv.length<4)c.mv.push(k);","c.me=[...new Set([...(c.me||[]),...c.mv])];for(const[l,k]of SP[nw].m)if(l<=c.lv&&!c.mv.includes(k)&&c.mv.length<4)c.mv.push(k);")
+R("needS(a.c.sp).H+","hautB(a)+")
+R("drawEnt(spk(a.c),a.x+a.ox,a.z+a.oz,a.dir,a.an||0,{s:sz,up:fl+(a.up||0),sq:(a.sq||1)*(1+.018*Math.sin(G.t*2.8+a.o)),lean:a.lean||0,em:a.fl>0?-Math.min(1,a.fl*5):a.em||1});","const oo={s0:(a.sc===undefined?1:a.sc)*(a.boss?1.25:1)*(a.c.al?1.3:1),up:fl+(a.up||0),sq:a.sq||1,lean:a.lean||0,em:a.fl>0?-Math.min(1,a.fl*5):a.em||1};if(!cbDraw(a===s.A?'A':'E',a,oo))drawEnt(spk(a.c),a.x+a.ox,a.z+a.oz,a.dir,a.an||0,Object.assign(oo,{s:sz,sq:oo.sq*(1+.018*Math.sin(G.t*2.8+a.o))}));")
+R("b.tr=o.tr||null;b.foes=o.foes;","b.tr=o.tr||null;b.foes=o.foes;cbPrep(o.foes);")
+R("await arrive(b.vA=b.A,b.E);await arrive(b.E,b.A);","if(o.apres)await o.apres(b);await arrive(b.vA=b.A,b.E);await arrive(b.E,b.A);")
 open(D,'w',encoding='utf8').write(s)
 s=open(D,encoding='utf8').read();R("const say=async(","let say=async(");open(D,'w',encoding='utf8').write(s)
 
 g='/home/claude/bvl/src/game.js';q=open(g,encoding='utf8').read();a="p=G.mode==='boss'?.72:G.cp"
-assert q.count(a)==1;open(g,'w',encoding='utf8').write(q.replace(a,"p=G.mode==='boss'?(G.bp||.72):G.cp"))
+assert q.count(a)==1;open(g,'w',encoding='utf8').write(q.replace("drawEnt(n.k,n.x,n.z,n.dir,0,{s:1.02,","drawEnt(n.k,n.x,n.z,n.dir,n.riv||n.bal?n.an||0:0,{s:1.02*(n.sc===undefined?1:n.sc),").replace("['sec','Secousses de caméra'],","['sec','Secousses de caméra'],['anime','Sprites animés en combat'],").replace("opt:{son:true,","opt:{anime:true,son:true,").replace(a,"p=G.mode==='boss'?(G.bp||.72):G.cp"))
