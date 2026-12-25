@@ -8,8 +8,7 @@ window.botStep=()=>{if(G.mode==='title')return;if(DLG.on){if(G.t-(BOT.d||0)>.05)
   if(L[0].classList.contains('tm')){let b=L[0];if(BOT.sw){b=L.find(x=>+x.dataset.v===BOT.sw)||b}b.click();return}
   const m=bs.map((k,i)=>[i,k==='x'?-1:MV[k].p?MV[k].p*(MV[k].t?typeMul(MV[k].t,BT.E.c.sp):1)*(stab(MV[k].t,BT.A.c.sp)?1.12:1):1]).sort((a,b)=>b[1]-a[1])[0];BOT.sw=0;L[m[0]].click();return}};
 window.run=async(f,max=300,dt=1/30)=>{window.render=RL;render=RL;let t=0;while(t<max&&!f()){tick(dt);await fl(6);botStep();if(G.mode==='boss')botBoss(dt);t+=dt}render=RR;return t<max?+t.toFixed(1):-1};
-window.botBoss=dt=>{const B=G.bo;if(!B)return;const p=G.p,dx=p.x-B.x,dz=p.z-B.z,d=Math.hypot(dx,dz);G.joy=null;
- if(BOT.noDodge){lancer();return}
- let dang=B.st==='rue'&&d<6||B.fx.some(f=>f.k==='o'&&f.r>0&&Math.abs(Math.hypot(p.x-f.x,p.z-f.z)-f.r)<1.2&&Math.hypot(p.x-f.x,p.z-f.z)>f.r-.2||f.k==='p'&&f.t<.35&&Math.hypot(p.x-f.x,p.z-f.z)<1.6);
- if(dang&&B.rc<=0&&Math.random()<(BOT.q||.5)*.4){if(B.st==='rue')p.dir=Math.atan2(-dz/d,dx/d);B.esq()}
- else if(!dang){const c=Math.cos(R.cam.yaw),s=Math.sin(R.cam.yaw);const w=d<6?[dx/d,dz/d]:[-dz/d,dx/d];G.joy={x:w[0]*c-w[1]*s,y:w[0]*s+w[1]*c};if(Math.random()<.12)lancer()}}};
+window.botBoss=dt=>{const B=G.bo;if(!B)return;const p=G.p;G.joy=null;if(BOT.noDodge){lancer();return}
+ BOT.bt=(BOT.bt||0)-dt;if(BOT.bt>0&&BOT.bd){G.joy=BOT.bd;}else{BOT.bt=.10+Math.random()*.12/(BOT.q||.5);const c=Math.cos(R.cam.yaw),s=Math.sin(R.cam.yaw);let best=null,bv=1e9;for(let k=-1;k<16;k++){const a=k/16*6.283,x=k<0?0:Math.sin(a),z=k<0?0:Math.cos(a);let v=0;for(const t of[.12,.35,.7])v+=B.peril(p.x+x*6*t,p.z+z*6*t,t)*(1.4-t);const dB=Math.hypot(p.x+x*4-B.x,p.z+z*4-B.z);v+=Math.abs(dB-6)*.02+(k<0?.02:0)+Math.random()*(.5-(BOT.q||.5)*.4);if(v<bv){bv=v;best=[x,z]}}
+  BOT.bd=G.joy=best&&(best[0]||best[1])?{x:best[0]*c-best[1]*s,y:best[0]*s+best[1]*c}:null;if(bv>1.6&&B.rc<=0&&Math.random()<(BOT.q||.5)){if(best&&(best[0]||best[1]))p.dir=Math.atan2(best[0],best[1]);B.esq()}}
+ if(Math.random()<.13)lancer()}};

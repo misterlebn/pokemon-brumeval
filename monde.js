@@ -22,7 +22,7 @@ function mkWorld(C){
  const MAIS=OLD?[]:C.houses.filter(h=>!h[4].skip).map(h=>[C.start[0]+(h[0]-C.start[0])*(h[1]<C.start[1]?.84:.90),C.start[1]+(h[1]-C.start[1])*(h[1]<C.start[1]?.9:1),...h.slice(2)]);
  // un sentier relie chaque porte a la place, puis chaque lieu isole au chemin le plus proche
  for(const[x,z,w,d,o]of MAIS){const dx=x+(o.dx||0)*w,zp=z+d/2+1.5,S=C.start,g=S[0]>x?1:-1;SENT.push(z<S[1]?[[dx,zp],[mix(dx,S[0],.5),mix(zp,S[1],.35)],[S[0],S[1]]]:[[dx,zp],[x+g*(w/2+1.7),zp-.3],[x+g*(w/2+1.9),z-d/2-1],[S[0],S[1]]])}
- if(C.champ)SENT.push([[89,124.6],[93,126.6],[C.champ.x-C.champ.w-1.2,C.champ.z]]);
+ if(C.champ)SENT.push([[89,124.6],[93,126.6],[C.champ.x-C.champ.w-1.2,C.champ.z]]);if(C.jardin)SENT.push([[75.6,124.6],[75.2,126.6],[74.6,C.jardin.z-C.jardin.d+1.2],[70.6,135],[65.4,134.4]]);
  for(const q of C.sent||[])SENT.push(onde(smooth(q),4,1,23));
  const RIVS=(C.riv||[]).map(q=>({p:onde(smooth(q[0]),q[3]||7,0,70),w0:q[1],w1:q[2]}));
  const rivD=(x,z)=>{let m=99;for(const R_ of RIVS){const n=R_.p.length-1;for(let i=0;i<n;i++){const s=seg(x,z,R_.p[i],R_.p[i+1]),d=s[0]-mix(R_.w0,R_.w1,(i+s[1])/n)*(.62+.8*vn(x*.075+R_.w1*9,z*.075));if(d<m)m=d}}return m>40?m:m+(fbm(x*.21,z*.21,2)-.5)*1.5};
@@ -67,7 +67,7 @@ function mkWorld(C){
    for(let e=0;e<4&&!best;e++)for(let i=2;i<N_-2;i++){const a=BORD[i-2],b=BORD[i+2],p=BORD[i],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let nx=-(b[1]-a[1])/l,nz=(b[0]-a[0])/l;if(!dedans(p[0]+nx*1.5,p[1]+nz*1.5)){nx=-nx;nz=-nz}if(!dedans(p[0]+nx*2.5,p[1]+nz*2.5))continue;
     const L=L0-(k==='pic'?e*1.1:0),bx=p[0]+nx*3.4,bz=p[1]+nz*3.4,x=p[0]-nx*L,z=p[1]-nz*L;if(x<10||z<10||x>150||z>150||C.sea&&Math.max(bz,z)>96||OLD&&Math.min(bz,z)<56)continue;if(bordD(x,z)>-(k==='pic'?9-e*1.2:4.6)||!loin(bx,bz,[30,20,14,11][e]))continue;
     if(OLD?lakeD(bx,bz)<1.45||poly(bx,bz,RIV)<9||poly(bx,bz,RIV2)<11||poly(x,z,RIV2)<11||Math.hypot(bx-129,bz-50)<24:rivD(bx,bz)<6.5||rivD(x,z)<7||lakG(bx,bz)<1.45)continue;
-    if((C.evite||[]).some(q=>Math.hypot(bx-q[0],bz-q[1])<q[2]))continue;if(C.champ&&Math.hypot(bx-C.champ.x,bz-C.champ.z)<13||(OLD?[[76,118,17]]:C.flats).some(f=>Math.hypot(bx-f[0],bz-f[1])<f[2]+4))continue;if(k!=='pic'&&(C.plats||[]).some(f=>Math.abs(Math.hypot(bx-f[0],bz-f[1])-f[2])<7))continue;
+    if((C.evite||[]).some(q=>Math.hypot(bx-q[0],bz-q[1])<q[2]))continue;if(C.champ&&Math.hypot(bx-C.champ.x,bz-C.champ.z)<13||C.jardin&&Math.hypot(bx-C.jardin.x,bz-C.jardin.z)<13||(OLD?[[76,118,17]]:C.flats).some(f=>Math.hypot(bx-f[0],bz-f[1])<f[2]+4))continue;if(k!=='pic'&&(C.plats||[]).some(f=>Math.abs(Math.hypot(bx-f[0],bz-f[1])-f[2])<7))continue;
     const s=-Math.abs(distPath(bx,bz)-7)*.35+hsh(i,num+90)*9-(k==='pic'?0:nz*3);if(s>bs){bs=s;best={k,i:num,bx,bz,x,z,nx,nz}}}
    if(best){best.h=Math.max(1,rawB(best.bx,best.bz,distPath(best.bx,best.bz)));best.y=best.h+{niche:0,corniche:6.2,pic:13}[k];SITES.push(best)}});
   O.sites=SITES}
@@ -77,7 +77,7 @@ function mkWorld(C){
  /* la falaise du nord serpente au lieu de couper la vallee tout droit */
  const col=x=>OLD?sst(12,34,Math.abs(x-78))*((vn(x*.055,2.2)-.5)*13+(x<78?2.5:-1.5)):0;
  function rawH(x,z,dp){return creuse(x,z,rawB(x,z,dp))}
- function rawB(x,z,dp){if(C.champ){const c=C.champ,d=Math.max(Math.abs(x-c.x)-c.w,Math.abs(z-c.z)-c.d);if(d<5)return mix(1.62,rawA(x,z,dp),sst(.6,4.6,d))}return rawA(x,z,dp)}
+ function rawB(x,z,dp){for(const c of[C.champ,C.jardin])if(c){const d=Math.max(Math.abs(x-c.x)-c.w,Math.abs(z-c.z)-c.d);if(d<5)return mix(c.y||1.62,rawA(x,z,dp),sst(.6,4.6,d))}return rawA(x,z,dp)}
  function rawA(x,z,dp){if(!OLD)return rawG(x,z,dp);
   let h=1.55+(fbm(x*.042,z*.042)-.42)*4.2+(fbm(x*.16+9,z*.16,3)-.5)*.75;
   const dv=Math.hypot(x-76,z-118);h=mix(1.75,h,sst(13,24,dv));h=Math.max(h,.95);
@@ -173,7 +173,7 @@ function mkWorld(C){
   {const p=PIER,n=13;for(let i=0;i<n;i++){const x=p.x0+(i+.5)*(p.x1-p.x0)/n;boxB(x,p.y-.10,p.z,(p.x1-p.x0)/n/2-.02,.05,p.hd,6,{s:1.6,sh:.8+.25*hsh(i,8)});if(i%3===1)for(const s of[1,-1])boxB(x,p.y-2.6,p.z+s*(p.hd-.05),.09,1.6,.09,3,{s:1})}}
   // clotures du village
   const fence=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.round(L/1.5);for(let i=0;i<=n;i++){const x=mix(a[0],b[0],i/n),z=mix(a[1],b[1],i/n),y=O.h(x,z);boxB(x,y-.2,z,.07,.55,.07,3,{s:1});if(i<n){const x2=mix(a[0],b[0],(i+1)/n),z2=mix(a[1],b[1],(i+1)/n),y2=O.h(x2,z2);for(const q of[.42,.74]){const nn=V3.nrm([-(z2-z),0,x2-x]);for(const s of[1,-1]){const o=[nn[0]*.03*s,0,nn[2]*.03*s];const A=[x+o[0],y+q-.05,z+o[2]],B=[x2+o[0],y2+q-.05,z2+o[2]],C=[x2+o[0],y2+q+.05,z2+o[2]],D=[x+o[0],y+q+.05,z+o[2]];quadB(A,B,C,D,[nn[0]*s,0,nn[2]*s],1,.07,6,.95)}quadB([x-nn[0]*.03,y+q+.05,z-nn[2]*.03],[x2-nn[0]*.03,y2+q+.05,z2-nn[2]*.03],[x2+nn[0]*.03,y2+q+.05,z2+nn[2]*.03],[x+nn[0]*.03,y+q+.05,z+nn[2]*.03],[0,1,0],1,.05,6)}O.addOb({x:(x+x2)/2,z:(z+z2)/2,hx:Math.abs(x2-x)/2+.08,hz:Math.abs(z2-z)/2+.08,bas:1})}}};
-  {const c=C.champ,a=c.x-c.w-.7,b=c.x+c.w+.7,n=c.z-c.d-.7,s=c.z+c.d+.7;fence([a,n],[b,n]);fence([b,n],[b,s]);fence([b,s],[a,s]);fence([a,n],[a,c.z-1.6]);fence([a,c.z+1.6],[a,s])}fence([58,126.5],[69,128.5]);fence([58,126.5],[57.5,116]);fence([94.5,115.8],[94.5,126]);fence([85.5,127.5],[94.5,126]);
+  {const c=C.champ,a=c.x-c.w-.7,b=c.x+c.w+.7,n=c.z-c.d-.7,s=c.z+c.d+.7;fence([a,n],[b,n]);fence([b,n],[b,s]);fence([b,s],[a,s]);fence([a,n],[a,c.z-1.6]);fence([a,c.z+1.6],[a,s])}{const c=C.jardin,a=c.x-c.w,b=c.x+c.w,n=c.z-c.d,s=c.z+c.d,e=C.enclos;fence([a,n],[73.2,n]);fence([76,n],[b,n]);fence([b,n],[b,s]);fence([b,s],[a,s]);fence([a,n],[a,s]);house(c.x-4.9,c.z-1.7,6.2,4.4,{roof:7,wall:3,dx:.08,cx:-.28,win:[-.3]});fence([e.x-e.w,e.z-e.d],[e.x+e.w,e.z-e.d]);fence([e.x-e.w,e.z-e.d],[e.x-e.w,s])}fence([58,126.5],[57.5,116]);fence([94.5,115.8],[94.5,126]);fence([85.5,127.5],[94.5,126]);
   // dallage du sommet et des sanctuaires : marches de pierre
   for(let i=0;i<22;i++){const a=i/22*TAU,r=6.6,x=78+Math.cos(a)*r,z=19+Math.sin(a)*r;if(z>24.6)continue;boxB(x,O.h(x,z)-.25,z,.34,.2+.12*hsh(i,2),.34,0,{s:1.7,sh:.9})}
   }else{
@@ -201,7 +201,7 @@ function mkWorld(C){
    put('tonneau',C.start[0]-7,C.start[1]-3.4,1.05,.9,{col:.5,nt:1});put('tonneau',C.start[0]+7.2,C.start[1]+3,1.0,.9,{col:.5,nt:1})}
   await step(.66);
   const tryN=(n,f)=>{for(let i=0;i<n;i++)f(5+rg()*150,5+rg()*150)};const okp=(x,z,m)=>distPath(x,z)>m&&!inHouse(x,z,m*.75)&&(OLD?Math.hypot(x-76,z-118)>11.5&&Math.hypot(x-78,z-19)>11:C.flats.every(f=>Math.hypot(x-f[0],z-f[1])>f[2]*.86))&&O.tallM(x,z)<.12;
-  const clear=!OLD?[...(C.pil||[]),...C.stelae,...(C.torii||[]),...(C.phare||[]),...(C.tour||[])].map(p=>[p[0],p[1],4.5]):[[33,58,6],[126.6,116.4,4.6],[129,51,7],[107.4,64.6,6],[102.5,68,5.5],[112.5,67.5,5],[98.6,109.5,6],[104,106,5]],okc=(x,z)=>!SITES.some(s=>s.k!=='pic'&&Math.hypot(x-s.bx-s.nx*2,z-s.bz-s.nz*2)<7||Math.hypot(x-s.x,z-s.z)<(s.k==='pic'?9:5)||s.k!=='pic'&&seg(x,z,[s.bx,s.bz],[s.x,s.z])[0]<2.6)&&!(C.champ&&Math.abs(x-C.champ.x)<C.champ.w+3&&Math.abs(z-C.champ.z)<C.champ.d+3)&&!O.ponts.some(b=>Math.hypot(x-b.x,z-b.z)<b.hl+2.4)&&!clear.some(c=>Math.hypot(x-c[0],z-c[1])<c[2]);
+  const clear=!OLD?[...(C.pil||[]),...C.stelae,...(C.torii||[]),...(C.phare||[]),...(C.tour||[])].map(p=>[p[0],p[1],4.5]):[[33,58,6],[126.6,116.4,4.6],[129,51,7],[107.4,64.6,6],[102.5,68,5.5],[112.5,67.5,5],[98.6,109.5,6],[104,106,5]],okc=(x,z)=>!SITES.some(s=>s.k!=='pic'&&Math.hypot(x-s.bx-s.nx*2,z-s.bz-s.nz*2)<7||Math.hypot(x-s.x,z-s.z)<(s.k==='pic'?9:5)||s.k!=='pic'&&seg(x,z,[s.bx,s.bz],[s.x,s.z])[0]<2.6)&&!(C.champ&&Math.abs(x-C.champ.x)<C.champ.w+3&&Math.abs(z-C.champ.z)<C.champ.d+3)&&!(C.jardin&&Math.abs(x-C.jardin.x)<C.jardin.w+1.6&&Math.abs(z-C.jardin.z)<C.jardin.d+1.6)&&!O.ponts.some(b=>Math.hypot(x-b.x,z-b.z)<b.hl+2.4)&&!clear.some(c=>Math.hypot(x-c[0],z-c[1])<c[2]);
   /* vegetation : des peuplements par essence, serres au coeur, buissons en lisiere, arbres isoles rares */
   const peup=(L,x,z)=>L[Math.min(L.length-1,Math.max(0,(vn(x*.045+9,z*.045+4)*1.5-.25+(rg()-.5)*.35)*L.length|0))];
   const semer=old=>{const T=C.trees,lav=C.pal.lava,ros=lav?[.5,.42,.42]:C.id==='temple'?[.9,.88,1.15]:null;
