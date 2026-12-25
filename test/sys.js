@@ -25,6 +25,6 @@ await p.keyboard.press('KeyV');await S(.3);ok('descente',await ev(()=>[G.mt,WORL
 r=await ev(async()=>{poser(...WORLD.TALL[2].slice(0,2));G.mt=0;G.et=0;G.grace=999;await sim(.3);const e=G.ev&&[G.ev.k,G.ev.n];await sim(12);barons();return[e,G.wild.length,G.wild.filter(w=>w.al).map(w=>w.sp+w.lv)]});ok('evenement et barons',r);
 r=await ev(async()=>{G.team=[mkC('p6',70)];const n=G.L.cnt.al||0;G.grace=0;const w={sp:'p130',lv:40,al:3,x:G.p.x+1,z:G.p.z,z0:WORLD.TALL[2],dir:0,an:0,st:'erre',tm:9,tx:0,tz:0,T:'charge',sc:1};G.wild=[w];await sim(.2);const m=G.mode;await run(()=>G.mode==='world',200);return[m,n,G.L.cnt.al,G.L.bar]});ok('baron en combat',r);
 // sauvegarde
-r=await ev(()=>{save();return localStorage.getItem('brumevalLeg1')});ok('sauvegarde',[r.length]);
+r=await ev(()=>{save();return localStorage.getItem('monarques1')});ok('sauvegarde',[r.length]);
 const sv=JSON.parse(r);await b.close();const U=await require('./h.js')({save:sv});await U.ev(()=>{document.querySelector('#tbtn button').click()});r=await U.ev(async()=>{for(let i=0;i<500&&G.mode!=='world';i++){await sim(.03);await new Promise(r=>setTimeout(r,20))}return[G.mode,WORLD.id,G.p.x,G.p.z,G.team.map(c=>c.sp+c.lv),G.L.money]});ok('reprise dans la region',r);console.log([sv.p]);
 await U.b.close();console.log('erreurs',T.errs.length,U.errs.length)})();

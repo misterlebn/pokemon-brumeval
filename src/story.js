@@ -9,7 +9,7 @@ marais:{chef:'mortimer',n:'Mortimer, Champion',pos:[76.5,130.5],rang:2,mons:{sp:
  {t:'catch',o:'Capturer Skelénox (Bois Mort, la nuit) et Axoloto (Tourbière)',sp:['p355','p194']},
  {t:'talk',o:'Montrer tes captures à Mortimer',tx:['Parfait. Leur calme m\'a donné la recette.','Avant de te laisser y aller, je dois être sûr que tu tiendras debout. En garde !']},
  {t:'duel',o:'Affronter Mortimer',team:[['p200',23],['p93',24],['p354',25],['p94',27]],tx:['Ton lien avec tes Pokémon brille même dans le noir. Prends ces baumes.','Le Monarque t\'attend au nord, derrière les portails. Esquive avec Espace, lance les baumes avec F.']},
- {t:'boss',o:'Apaiser le Monarque Drascore, au nord',tx:['Drascore s\'incline. Le cristal tombe de son front et part en poussière.','Le marais respire. Un Cerfrousse sort des roseaux et te laisse grimper sur son dos.']}]},
+ {t:'boss',o:'Apaiser le Monarque Drascore, au nord',tx:['Drascore s\'incline. Le cristal tombe de son front et part en poussière.','Le marais respire. Un Cerfrousse sort des roseaux et te laisse grimper sur son dos.','Et la force de Drascore passe dans ton équipe : tes Pokémon peuvent maintenant briser les rochers fissurés.']}]},
 cote:{chef:'jasmine',n:'Jasmine, Championne',pos:[50.5,93.5],rang:3,mons:{sp:'p130',n:'Léviator, Monarque du Lagon',lv:39,x:84,z:20},mount:'surf',badge:'Badge Minéral',
  steps:[{t:'talk',o:'Parler à Jasmine, à Port-Lagon',tx:['Oh ! Tu es l\'explorateur du Corps de Recherche ?','Le phare s\'est éteint le jour de la faille. Sans lui, les bateaux n\'osent plus rentrer. Et un Léviator énorme tourne dans le bassin du nord.','Il me faut du minerai et des herbes pour soigner Pharamp, qui éclaire le phare. Tu peux m\'en rapporter ?']},
  {t:'items',o:'Rapporter 5 minerais et 5 herbes à Jasmine',need:{fer:5,herbe:5},tx:['Merci ! Pharamp va déjà mieux.','Va examiner le phare et l\'épave sur la plage. Je suis sûre que Léviator y a laissé des traces.']},
@@ -17,7 +17,7 @@ cote:{chef:'jasmine',n:'Jasmine, Championne',pos:[50.5,93.5],rang:3,mons:{sp:'p1
  {t:'talk',o:'Retourner voir Jasmine',tx:['Encore ces cristaux... Je vais préparer les baumes.','Une dernière chose : les Barons du coin sont nerveux. Bats ou capture un Baron de la côte, pour que la route soit sûre.']},
  {t:'baron',o:'Vaincre ou capturer un Baron de la Côte Lagon',n:1},
  {t:'duel',o:'Affronter Jasmine',team:[['p82',33],['p227',34],['p181',35],['p208',37]],tx:['Mes Pokémon Acier plient devant toi. Tu es prêt.','Voici les baumes. Le bassin est tout au nord, après les portails.']},
- {t:'boss',o:'Apaiser le Monarque Léviator, au nord',tx:['Léviator replonge, enfin calme. Le phare se rallume derrière toi.','Un Lokhlass s\'approche du bord. Grâce à lui, tu peux maintenant traverser l\'eau.']}]},
+ {t:'boss',o:'Apaiser le Monarque Léviator, au nord',tx:['Léviator replonge, enfin calme. Le phare se rallume derrière toi.','Un Lokhlass s\'approche du bord. Avec lui, ou avec tes propres Pokémon Eau, tu peux maintenant surfer.']}]},
 volcan:{chef:'auguste',n:'Auguste, Champion',pos:[74.5,132.5],rang:4,mons:{sp:'p467',n:'Maganon, Monarque du Brasier',lv:51,x:80,z:26},mount:'grimpe',badge:'Badge Volcan',
  steps:[{t:'talk',o:'Parler à Auguste, à Fort Braise',tx:['HA HA ! Une énigme pour toi : qu\'est-ce qui brûle, qui hurle et qui n\'arrive pas à dormir ?','Notre Monarque, Maganon ! Depuis la faille, il fait bouillir la montagne entière.','Mes ouvriers ont laissé leurs relevés dans trois coins de la montagne. Récupère-les avant que tout fonde !']},
  {t:'sites',o:'Récupérer les relevés d\'Auguste',p:[[50,108],[126,88],[40,60]],tx:['Relevé 1 : « Il fait chaud. » Merci Auguste.','Relevé 2 : la température monte de dix degrés par nuit.','Relevé 3 : un cristal violet flotte au-dessus du cratère.']},
@@ -25,7 +25,7 @@ volcan:{chef:'auguste',n:'Auguste, Champion',pos:[74.5,132.5],rang:4,mons:{sp:'p
  {t:'catch',o:'Capturer Magmar (Bord du Cratère) et Chartor (Fumerolles)',sp:['p126','p324']},
  {t:'talk',o:'Montrer tes captures à Auguste',tx:['MAGNIFIQUE ! Je les entends déjà ronfler.','Dernière épreuve : résiste à MA chaleur !']},
  {t:'duel',o:'Affronter Auguste',team:[['p59',45],['p78',46],['p219',47],['p126',48],['p257',49]],tx:['Tu m\'as éteint comme une bougie ! Prends ces baumes, ils tiennent jusqu\'à mille degrés.','Le cratère est au nord. Ne reste jamais immobile.']},
- {t:'boss',o:'Apaiser le Monarque Maganon, au cratère',tx:['Maganon s\'assoit, regarde ses mains, et souffle un petit nuage de fumée.','Un Rhinastoc descend la paroi vers toi. Sur son dos, aucune falaise ne t\'arrêtera.']}]},
+ {t:'boss',o:'Apaiser le Monarque Maganon, au cratère',tx:['Maganon s\'assoit, regarde ses mains, et souffle un petit nuage de fumée.','Un Rhinastoc descend la paroi vers toi. Avec lui, ou avec tes Pokémon les plus solides, tu peux escalader les parois équipées de prises.']}]},
 gel:{chef:'fredo',n:'Frédo, Champion',pos:[76.5,128.5],rang:5,mons:{sp:'p473',n:'Mammochon, Monarque du Gel',lv:62,x:78,z:24},mount:'vol',badge:'Badge Glacier',
  steps:[{t:'talk',o:'Parler à Frédo, à Blancheval',tx:['Approche du feu, petit. J\'ai vu soixante hivers ici, et aucun comme celui-ci.','La faille est juste au-dessus de nous. Mammochon, notre Monarque, a gelé la vallée entière en une nuit.','Un jeune type aux cheveux rouges rôde près du camp du Givre. Il cherche la faille lui aussi. Va lui parler.']},
  {t:'talk',who:'silver',o:'Parler à Silver, au Camp du Givre',tx:['Tch. Encore un du Corps de Recherche.','La faille appelle deux Pokémon qui ne devraient pas être là. Je veux être le premier à les voir.','Tu veux passer ? Alors montre-moi que tu n\'es pas un faible.']},
@@ -33,7 +33,7 @@ gel:{chef:'fredo',n:'Frédo, Champion',pos:[76.5,128.5],rang:5,mons:{sp:'p473',n
  {t:'sites',o:'Briser les cristaux de la faille',p:[[60,64],[108,46],[46,92]],tx:['Le cristal éclate. L\'air se réchauffe un peu.','En te penchant, tu vois un ciel étoilé à l\'intérieur. En plein jour.','Le dernier éclat s\'éteint. Au nord, quelque chose rugit.']},
  {t:'talk',o:'Retourner voir Frédo',tx:['Tu as fait plus en un jour que moi en soixante ans.','Une dernière leçon, celle d\'un vieil homme : la glace casse, mais elle ne plie pas.']},
  {t:'duel',o:'Affronter Frédo',team:[['p87',55],['p471',56],['p460',57],['p365',58],['p473',59]],tx:['Voilà. L\'hiver peut finir, maintenant.','Prends mes baumes. Va, et ramène le printemps.']},
- {t:'boss',o:'Apaiser le Monarque Mammochon, au nord',tx:['Mammochon s\'ébroue, et la neige retombe en silence.','Un Dracolosse se pose à côté de toi. Il connaît le chemin des Colonnes Lances, là où le ciel s\'est déchiré.']}]},
+ {t:'boss',o:'Apaiser le Monarque Mammochon, au nord',tx:['Mammochon s\'ébroue, et la neige retombe en silence.','Un Dracolosse se pose à côté de toi. Avec lui, ou avec tes Pokémon Vol, tu peux voler à basse altitude. Il connaît le chemin des Colonnes Lances, là où le ciel s\'est déchiré.']}]},
 temple:{chef:'peter',n:'Peter, Maître des Dragons',pos:[80,120],rang:6,mount:null,
  steps:[{t:'talk',o:'Parler à Peter, sur le chemin du temple',tx:['Alors c\'est toi que tous les Champions m\'annoncent.','Au bout de ce chemin, le temps et l\'espace se battent. Si Dialga et Palkia ne s\'arrêtent pas, il n\'y aura plus de vallée, plus de lagon, plus rien.','Je ne laisse passer personne qui pourrait y mourir. Prouve-moi que tu es prêt.']},
  {t:'duel',o:'Affronter Peter',team:[['p130',60],['p142',61],['p6',61],['p373',62],['p149',64]],tx:['Même mes dragons te font confiance.','Va. Le temple est au nord. Je garde l\'entrée.']},
@@ -41,7 +41,7 @@ temple:{chef:'peter',n:'Peter, Maître des Dragons',pos:[80,120],rang:6,mount:nu
  {t:'leg',o:'Affronter Palkia, maître de l\'espace, au temple',sp:'p484',lv:67,pre:['L\'horizon se plie comme une page. Palkia pose une patte sur les dalles, et le temple devient immense.'],tx:['Palkia replie ses ailes, et la faille se referme comme une paupière.','Le ciel est entier.']},
  {t:'fin',o:'Rejoindre le Professeur Chen à Clairval'}]}};
 /* legendaires a trouver : region, niveau, etoiles de recherche requises */
-const LEGS={clairval:[[245,45,4],[243,45,5],[251,50,6],[151,60,9]],marais:[[480,50,5],[380,55,6],[381,55,6],[487,68,8],[491,65,8]],cote:[[144,50,5],[249,65,7],[382,66,8],[489,45,5],[490,60,7],[488,55,6]],volcan:[[244,50,5],[146,55,6],[482,55,6],[250,66,7],[383,66,8],[485,64,7],[377,58,6]],gel:[[145,55,6],[481,55,6],[378,60,6],[379,60,6],[150,70,8],[486,70,8],[385,62,8]],temple:[[384,72,8],[386,70,9],[492,66,7],[483,66,7],[484,67,7],[493,80,10]]};
+const LEGS={clairval:[[245,45,4],[243,45,5],[251,50,6],[151,60,9]],marais:[[480,50,5],[380,55,6],[381,55,6],[491,65,8]],cote:[[144,50,5],[249,65,7],[382,66,8],[489,45,5],[490,60,7],[488,55,6]],volcan:[[244,50,5],[146,55,6],[482,55,6],[250,66,7],[383,66,8],[485,64,7],[377,58,6]],gel:[[145,55,6],[481,55,6],[378,60,6],[379,60,6],[150,70,8],[486,70,8],[385,62,8]],temple:[[487,72,8],[384,72,8],[386,70,9],[492,66,7],[483,66,7],[484,67,7],[493,80,10]]};
 /* missions annexes : r region, k personnage, p place, but, recompense */
 const MIS=[
 ['clairval','pim','Gamin Tom',0,'Je veux voir un Pikachu de près !',{c:'p25',n:1},{a:300,super:3},'Il a des joues ROUGES ! C\'est le plus beau jour de ma vie !'],
@@ -81,8 +81,20 @@ const MIS=[
 ['gel','rangerm','Ranger Hugo',[116,76],'Quinze captures sans te faire voir. Là, tu serais un vrai ranger.',{u:1,n:15},{a:6000,hyper:12},'Je te donne mon badge. Bon, une copie.'],
 ['gel','ouvrier','Gaspard',[82,125.5],'Un Steelix ferait un tunnel en une heure. J\'en ai pour deux ans.',{c:'p208',n:1},{a:5000,fer:15},'Tunnel fini. Je suis au chômage.'],
 ['gel','assist','Assistante Clara',[79,137.5],'Cent soixante espèces. Il ne reste plus de place sur l\'étagère.',{d:1,n:160},{a:12000,master:1},'On construit une deuxième étagère.'],
-['temple','sage','Doyen du temple',[86,133],'Celui qui créa tout ne se montre qu\'à qui connaît sa création. Deux cents espèces.',{d:1,n:200},{a:20000,master:2},'Lève les yeux. Il te regarde déjà.']
+['temple','sage','Doyen du temple',[86,133],'Celui qui créa tout ne se montre qu\'à qui connaît sa création. Deux cents espèces.',{d:1,n:200},{a:20000,master:2},'Lève les yeux. Il te regarde déjà.'],
+['clairval','femme','Rosalie',[92.5,123.5],'Mon panier est vide et le marché ouvre bientôt. Fais huit récoltes au champ de Lila.',{k:'rec',n:8},{a:900,framby:5},'Regarde-moi ces couleurs ! Tout sera vendu avant midi.'],
+['clairval','rangerf','Ranger Iris',[72,97],'Un bon ranger sait bouger. Vingt roulades et vingt sauts, et je te signe ton carnet.',{k:'agi',n:40},{a:600,super:5},'Souple comme un Capumain. Signé !'],
+['clairval','pecheur','Vieux René',[97.2,111.5],'Le lac est plein, mais plus personne ne pêche. Sors-moi cinq prises.',{k:'pec',n:5},{a:900,super:4},'Ha ! Tu as le poignet. Moi, j\'ai le dos.'],
+['marais','ouvrier','Barnabé',[83.5,130],'Des rochers fissurés bloquent nos sentiers. Casse-en cinq, n\'importe où.',{k:'cas',n:5},{a:1800,fer:8},'Boum ! J\'adore ce bruit.'],
+['marais','sage','Moine Koga',[75.5,141],'Nos anciens ont laissé des pages dans les endroits où personne ne regarde. Trouves-en trois.',{pg:1,n:3},{a:2000,eclat:3},'Lis-les à voix basse. Le marais écoute.'],
+['cote','marin','Moussaillon Teo',[52,104],'Des caisses flottent au large ! Avec un Pokémon qui surfe, tu pourrais m\'en ramener six.',{k:'flo',n:6},{a:2800,hyper:5},'Il y en a une pleine de maillots de bain. Je la garde.'],
+['cote','femme','Rosalie',[49,90],'Je tiens le comptoir du port. Lila a des commandes en retard : livres-en quatre.',{k:'liv',n:4},{a:2600,nanab:6},'Le port te doit un bon repas.'],
+['volcan','rangerm','Ranger Paul',[81,133.5],'La course du Fort est célèbre. Rapporte-moi trois médailles, de n\'importe quelle région.',{k:'med',n:3},{a:3500,hyper:6},'Trois médailles, et même pas essoufflé !'],
+['volcan','papy','Vieux mineur',[73,137],'Dans mon temps, on cassait douze rochers avant le déjeuner. À toi.',{k:'cas',n:12},{a:4500,eclat:4},'Bon. Avant le goûter, disons.'],
+['gel','fille','Neige',[74,131],'Maman dit que rien ne pousse ici. Montre-lui : trente récoltes !',{k:'rec',n:30},{a:6000,eclat:4},'Elle a pleuré. De joie, hein !'],
+['gel','sage','Ermite Yuki',[84,138.5],'Dix-huit pages du Carnet des Anciens. Alors seulement, tu comprendras cette montagne.',{pg:1,n:18},{a:8000,master:1},'Tu sais maintenant pourquoi ils sont montés si haut.'],
+['temple','assist','Assistante Clara',[75,135],'Le Professeur veut toutes les pages du Carnet. Toutes. Les trente-six.',{pg:1,n:36},{a:25000,master:2},'Il va pleurer. Prépare un mouchoir.']
 ].map((m,i)=>({id:i,r:m[0],k:m[1],n:m[2],p:m[3],tx:m[4],g:m[5],w:m[6],ok:m[7]}));
 const RECET=[['poke','Poké Ball x3',{noig:1,fer:1},3,0],['super','Super Ball x2',{noig:1,fer:2},2,1],['hyper','Hyper Ball x2',{noig:2,fer:2,eclat:1},2,3],['potion','Potion',{herbe:2},1,0],['rappel','Rappel',{herbe:3,noig:1},1,1]];
-const NOMI={noig:'Noigrume',fer:'Minerai',herbe:'Herbe',eclat:'Éclat étoile',poke:'Poké Ball',super:'Super Ball',hyper:'Hyper Ball',master:'Master Ball',potion:'Potion',rappel:'Rappel',baie:'Baie Oran',a:'₽'};
+const NOMI={noig:'Noigrume',fer:'Minerai',herbe:'Herbe',eclat:'Éclat étoile',framby:'Baie Framby',nanab:'Baie Nanab',poke:'Poké Ball',super:'Super Ball',hyper:'Hyper Ball',master:'Master Ball',potion:'Potion',rappel:'Rappel',baie:'Baie Oran',a:'₽'};
 const CREW={cerf:['p234','Cerfrousse',10.5],surf:['p131','Lokhlass',8],grimpe:['p464','Rhinastoc',5.4],vol:['p149','Dracolosse',13]};

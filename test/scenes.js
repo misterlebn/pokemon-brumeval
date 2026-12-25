@@ -1,0 +1,20 @@
+// images des nouveautes : /tmp/sc0.jpg ...
+(async()=>{const T=await require('./h.js')({vp:{width:960,height:540}});const{ev,b,shot}=T;let i=0;const S=async(f,a)=>{await ev(f,a);await ev(()=>new Promise(r=>setTimeout(r,450)));await shot('sc'+i++)};
+await ev(async()=>{localStorage.clear();document.querySelector('#bn').click();await sim(9);Object.assign(G.f,{intro:1,starter:'p4',o2:1,foret:1,lac:1,ruines:1,col:1,cerf:1});WORLD.fogWall=false;G.L.ch=1;G.L.rp=9000;G.team=[mkC('p6',60),mkC('p9',60),mkC('p68',55)];G.box=[mkC('p1',10),mkC('p7',10),mkC('p143',30)];G.grelots=30;G.baies=20;G.L.inv.framby=4;G.grace=999;G.tod=.4;G.L.mounts={cerf:1,surf:1,grimpe:1,vol:1};G.L.fm.n=12;Object.keys(CULT).forEach((k,j)=>{G.L.fm.p[j*2]={k,t:CULT[k].T*[0,.4,.8,1,1,1][j],w:j%2?90:0};G.L.fm.p[j*2+1]={k,t:CULT[k].T,w:90}});G.L.fm.h=G.box.map(c=>c.id);
+window.cam=async(x,z,d=14,p=.5,y=0,s=1.4)=>{G.camO={x,z,d,p,y:1,yaw:y};await sim(s)}});
+await S(async()=>{poser(97.5,126.5);avNpc();await cam(101.5,128,15,.6)});
+await S(async()=>{G.camO=null;poser(103,121.5);G.wild.length=0;const t=WORLD.TALL[11];for(const[a,c,sp]of[[-2,-3,'p60'],[3,-2,'p129'],[1,-6,'p54']])G.wild.push({sp,lv:9,x:G.p.x+a,z:G.p.z+c,z0:t,dir:0,an:0,st:'erre',tm:99,tx:G.p.x+a,tz:G.p.z+c,T:'lent',sc:1});needS('p60');needS('p129');needS('p54');G.p.dir=Math.PI;G.camO=null;await sim(1.2);const q=project([G.wild[1].x,hy(G.wild[1].x,G.wild[1].z)+.6,G.wild[1].z]);G.vi={x:q.x+15,y:q.y};await sim(.2)});
+await S(async()=>{G.vi=null;G.wild.length=0;const s=WORLD.sites.find(s=>s.k==='niche');poser(s.bx+s.nx,s.bz+s.nz);await cam(s.o.x,s.o.z,13,.5,Math.atan2(s.nx,s.nz))});
+await S(async()=>{const s=WORLD.sites.find(s=>s.k==='niche');casse(s.o,s);await sim(.62)});
+await S(async()=>{await sim(1);const s=WORLD.sites.find(s=>s.k==='niche');poser(s.x+s.nx*1.5,s.z+s.nz*1.5);await cam(s.x,s.z,12,.6,Math.atan2(s.nx,s.nz))});
+await S(async()=>{const s=WORLD.sites.find(s=>s.k==='corniche');poser(s.bx,s.bz);await cam(s.bx,s.bz,15,.35,Math.atan2(s.nx,s.nz))});
+await S(async()=>{const s=WORLD.sites.find(s=>s.k==='corniche');G.camO={x:s.bx,z:s.bz,d:16,p:.35,y:2.5,yaw:Math.atan2(s.nx,s.nz)};grimpe(s,1);await sim(1.1)});
+await S(async()=>{await sim(2);const s=WORLD.sites.find(s=>s.k==='pic');G.mt=1;G.vol=1;G.p.x=s.x+s.nx*5;G.p.z=s.z+s.nz*5;await cam(s.x,s.z,20,.35,Math.atan2(s.nx,s.nz))});
+await S(async()=>{G.vol=0;const q=WORLD.flot[0];G.mt=1;G.ms=1;G.p.x=q.x+1.6;G.p.z=q.z+1;await cam(q.x,q.z,13,.5)});
+await S(async()=>{G.mt=G.ms=0;const q=WORLD.peche[0];poser(q.x,q.z);G.camO=null;pecher(q);await cam(q.x,q.z,12,.5,0,1.1)});
+await S(async()=>{await until(()=>!G.pe,20);await sim(1);if(BT.on){G.mode='world'}G.camO=null;poser(76,112);G.cc={k:'sol',P:parcours('sol'),i:0,t:2,T:[40,20,15],r:WORLD.id};document.querySelector('#crs').hidden=false;await cam(G.cc.P[0][0],G.cc.P[0][1]+2,16,.42)});
+await S(async()=>{finCourse(0);G.camO=null;G.lock=0;openMenu('missions');await sim(.2)});
+await S(async()=>{tab='champ';drawMenu();await sim(.2)});
+await S(async()=>{closeMenu();G.L.av={c:5,s:1};G.L.st={marais:7,cote:7,volcan:7,gel:7,temple:5};await goRegion('temple');G.grace=999;poser(80,66);await cam(80,62,13,.42);});
+await S(async()=>{G.L.av={c:4,s:1};await goRegion('gel');G.grace=999;const s=WORLD.sites.find(s=>s.k==='pic');G.p.x=s.x+s.nx*1.8;G.p.z=s.z+s.nz*1.8;await cam(s.x,s.z,15,.4,Math.atan2(s.nx,s.nz))});
+console.log(i,'images, erreurs',T.errs.length);await b.close()})();
