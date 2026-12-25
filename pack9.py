@@ -1,13 +1,13 @@
 # V00.11 : ombres floues des petits sprites, pour le film d'ouverture -> src/ombres.js (ajoute la planche « om » aux effets)
 import re,base64,io,cv2,numpy as np
 from PIL import Image
-t=open('src/sheets.js',encoding='utf8').read();N=(245,452,130,467,473);C=96;Z=np.zeros((C*4,C*10),np.float32);fr={}
+t=open('src/sheets.js',encoding='utf8').read();N=(245,452,130,467,473,483,484);C=96;Z=np.zeros((C*6,C*10),np.float32);fr={}
 for i,n in enumerate(N):
     im=Image.open(io.BytesIO(base64.b64decode(re.search(r'"%d":\["([^"]+)"'%n,t)[1]))).convert('RGBA')
     for r in(0,1):       # 0 : de face, 1 : de profil, tourne vers la gauche
         L=[]
         for f in range(4):
-            a=np.array(im.crop((f*32,r*32,f*32+32,r*32+32)))[...,3];a=(a>127).astype(np.uint8)*255
+            w=im.width//4;a=np.array(im.crop((f*w,r*w,f*w+w,r*w+w)))[...,3];a=(a>127).astype(np.uint8)*255
             q=np.zeros((C,C),np.float32);q[14:78+4,14:82]=cv2.resize(a,(68,68),interpolation=cv2.INTER_NEAREST)/255.
             q=cv2.GaussianBlur(q,(0,0),2.2)*.72+cv2.GaussianBlur(q,(0,0),4.6)*.28
             y=(i//5*2+r)*C;x=(i*4+f)

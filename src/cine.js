@@ -46,7 +46,7 @@ function camFilm(dt){const S=CI.sh;if(!S)return;CI.dt=dt;CI.t+=dt;const t=CI.t,u
  if(t>=S.d)plan(CI.i+1)}
 const camWorld0=camWorld;camWorld=function(dt){return CI.on?camFilm(dt):camWorld0(dt)};
 const drawEnt0=drawEnt;drawEnt=function(...a){if(CI.mute)return 0;return drawEnt0(...a)};
-const compose0=compose;compose=function(){CI.mute=CI.on?1:0;compose0();CI.mute=0;if(CI.on){CI.sh&&CI.sh.draw&&CI.sh.draw(cl(CI.t/CI.sh.d,0,1),CI.t);ombFin()}else if(G.mode==='title')titreFond()};
+const compose0=compose;compose=function(){CI.mute=CI.on&&!(CI.sh&&CI.sh.vie)?1:0;compose0();CI.mute=0;if(CI.on){CI.sh&&CI.sh.draw&&CI.sh.draw(cl(CI.t/CI.sh.d,0,1),CI.t);ombFin()}else if(G.mode==='title')titreFond()};
 const secours0=secours;secours=function(){if(CI.on){degager();ombFin(1);CI.on=false;CI.mute=0;CI.sh=null;AU.joue(null);bandes(false);R.cam.sx=R.cam.sy=0;$('#noir').style.opacity=0;$('#gen').hidden=true;$('#logo').classList.remove('on')}secours0()};
 /* ---- acteurs ---- */
 const OR=[1.25,1.02,.62],vit=(k,x,z,d,s,o)=>cbEnt(k,x,z,d,0,Object.assign({s},o))||drawEnt(k,x,z,d,0,Object.assign({s,sq:1+.012*Math.sin(G.t*2.2+x)},o)),marche=(k,x,z,d,s,o)=>cbEnt(k,x,z,d,0,Object.assign({s,up:Math.abs(Math.sin(G.t*4.2))*.05*s,lean:.025*Math.sin(G.t*4.2)},o))||drawEnt(k,x,z,d,G.t*(4.6/Math.max(1,s*.55)),Object.assign({s},o));
@@ -102,7 +102,7 @@ const jouerIntro=()=>film(INTRO(),{pre:preIntro}),jouerFin=s=>film(FINAL(s),{pre
 addEventListener('keydown',e=>{if(!CI.on||e.repeat)return;if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();passer()}else if(e.code==='Space'||e.code==='Enter'){const b=$('#skip');if(document.activeElement!==b){e.preventDefault();b.focus()}}},true);
 $('#skip').onclick=passer;
 /* ---- ecran titre ---- */
-const VT='V00.11',MT=['p452','p130','p467','p473'];let ttM=0,ttI=0;
+const VT='V00.12',MT=['p452','p130','p467','p473'];let ttM=0,ttI=0;
 function titreFond(){const T=12,t=G.t,i=Math.floor(t/T)%4,u=t%T,k=MT[i],X=innerWidth<innerHeight?62:76.5,Z=62,r=ez(cl(u/2.6,0,1))*(1-ez(cl((u-T+1.6)/1.6,0,1)));needS(MT[(i+1)%4]);cbPre(MT);const o={s:5.6,up:mix(-13,-.4,r)+.12*Math.sin(t*1.1),tint:[.17,.10,.24],sq:1+.008*Math.sin(t*1.3)};cbEnt(k,X,Z,.1,0,o)||drawEnt0(k,X,Z,.25,0,o);if(ttI!==i){ttI=i;R.flashC=[.75,.55,1];R.flash=.16}}
 const camTitle0=camTitle;camTitle=function(dt){CI.dt=dt;camTitle0(dt);const c_=R.cam;c_.pitch=.03;c_.ty+=.8;if(innerWidth<innerHeight){c_.dist*=1.3;c_.ty-=4.2;c_.pitch=.03+4/c_.dist;c_.tx+=.7}R.tod=.762;FR.foc=1.15;LIGHTS.length=0;const X=innerWidth<innerHeight?67:86,Z=59;faille(X,hy(70,62)+1,Z,14,.5+.12*Math.sin(G.t*.8),dt)};
 function carteSv(s){const L=s.L||{},n=Object.keys(s.own||{}).length,m=Math.floor((s.played||0)/60),reg=REG[L.reg||'clairval'].n;let r=0;while(r<10&&(L.rp||0)>=RANG[r+1])r++;return`<div class="tsv"><div><b>${reg}</b><span>Étoile ${r}</span><span>${n} Pokémon sur ${ORDER.length}</span><span>${m>59?Math.floor(m/60)+' h ':''}${m%60} min</span></div><div class="teq">${s.team.map(c=>`<img src="${portrait(spk(c),96)}" alt="${SP[c.sp].n}">`).join('')}</div></div>`}
