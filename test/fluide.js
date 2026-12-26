@@ -1,0 +1,5 @@
+// la qualite automatique descend quand ca rame, remonte quand ca va, ne depasse jamais les bornes, respecte le choix du joueur
+(async()=>{const T=await require('./h.js')({vp:{width:1280,height:720}});let ko=0;const ok=(n,v,x)=>{if(!v)ko++;console.log(v?'ok':'KO',n,JSON.stringify(x))};
+const r=await T.ev(()=>{const o={};niveau(3);const joue=(ms,s,g)=>{const a=[];for(let t=0;t<s;t+=ms/1000){if(g){FLU.g+=g(FLU.n);FLU.gn++}mesureFlu(ms/1000)}return FLU.n};o.rame=joue(60,20,n=>50);o.bas=joue(300/2,30,n=>140);niveau(1);FLU.plaf=[];o.monte=joue(16.6,60,n=>3+NIV[n].px*2);niveau(1);FLU.plaf=[];o.juste=joue(16.6,60,n=>coutN(NIV[n])*15);niveau(4);FLU.plaf=[];o.ecran30=joue(33,20,n=>6);G.opt.qm=1;G.opt.q=1;niveau(4);o.choix=joue(60,20,n=>50);G.opt.qm=0;o.px=[R.w,R.h,cv.width];o.v=[choixQ()];return o});
+ok('descend',r.rame<3,r.rame);ok('borne basse',r.bas===0,r.bas);ok('remonte',r.monte>=3,r.monte);ok('ne monte pas trop',r.juste<=3,r.juste);ok('ecran a 30 images : ne descend pas pour rien',r.ecran30===4,r.ecran30);ok('choix du joueur garde',r.choix===4,r.choix);ok('taille',r.px[0]===r.px[2]&&r.v[0]===3,r.px);
+console.log('KO',ko,T.errs);await T.b.close()})()

@@ -15,6 +15,6 @@ await S(async()=>{G.mt=G.ms=0;const q=WORLD.peche[0];poser(q.x,q.z);G.camO=null;
 await S(async()=>{await until(()=>!G.pe,20);await sim(1);if(BT.on){G.mode='world'}G.camO=null;poser(76,112);G.cc={k:'sol',P:parcours('sol'),i:0,t:2,T:[40,20,15],r:WORLD.id};document.querySelector('#crs').hidden=false;await cam(G.cc.P[0][0],G.cc.P[0][1]+2,16,.42)});
 await S(async()=>{finCourse(0);G.camO=null;G.lock=0;openMenu('missions');await sim(.2)});
 await S(async()=>{tab='champ';drawMenu();await sim(.2)});
-await S(async()=>{closeMenu();G.L.av={c:5,s:1};G.L.st={marais:7,cote:7,volcan:7,gel:7,temple:5};await goRegion('temple');G.grace=999;poser(80,66);await cam(80,62,13,.42);});
+await S(async()=>{closeMenu();G.L.av={c:5,s:1};G.L.st={marais:8,cote:8,volcan:8,gel:8,temple:7};await goRegion('temple');G.grace=999;poser(80,66);await cam(80,62,13,.42);});
 await S(async()=>{G.L.av={c:4,s:1};await goRegion('gel');G.grace=999;const s=WORLD.sites.find(s=>s.k==='pic');G.p.x=s.x+s.nx*1.8;G.p.z=s.z+s.nz*1.8;await cam(s.x,s.z,15,.4,Math.atan2(s.nx,s.nz))});
 console.log(i,'images, erreurs',T.errs.length);await b.close()})();

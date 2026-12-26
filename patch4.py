@@ -44,3 +44,9 @@ assert q.count(a)==1;open(g,'w',encoding='utf8').write(q.replace("drawEnt(n.k,n.
 
 m='/home/claude/bvl/src/main.js';q=open(m,encoding='utf8').read();a='jouerIntro().then(depart)'
 assert q.count(a)==1;open(m,'w',encoding='utf8').write(q.replace(a,'accueil().then(()=>jouerIntro()).then(depart)'))
+
+# V00.14 : qualite automatique (src/fluide.js)
+q=open(g,encoding='utf8').read()
+for a,b in[('<select id="opt-q"><option value="0">','<select id="opt-q"><option value="3">Automatique</option><option value="0">'),("$('#opt-q').value=G.opt.q;$('#opt-q').onchange=e=>{G.opt.q=+e.target.value;G.autoQ=0;quality(G.opt.q)}","$('#opt-q').value=choixQ();$('#opt-q').onchange=e=>metsQ(+e.target.value)")]:
+ assert q.count(a)==1,a;q=q.replace(a,b)
+open(g,'w',encoding='utf8').write(q)

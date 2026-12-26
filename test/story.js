@@ -13,6 +13,9 @@ for(let it=0;it<140;it++){const g=goal();const key=g[0]+WORLD.id;if(key===last){
  if(s&&s.t==='items'){for(const k in s.need)bs(k,s.need[k])}
  if(s&&s.t==='baron'){onBeat(mkC('p130',40,{al:1}));await sim(1);continue}
  if(s&&s.t==='ep'){const d=depEp(s);await at(d[0]+.6,d[1]+.6);findNear();if(!near||near.t!==s.pr){out.push('DEPART '+(near&&near.t));continue}G.lock=0;interact();await sim(.1);const x=await fait();if(x!==true)out.push('EPREUVE '+s.k+' '+x+' '+BOT.why);await run(()=>G.mode==='world'&&!DLG.on,60);continue}
+ if(/Guilde/.test(g[0])&&/Goyah/.test(g[0])&&!(s&&s.who==='goyah'&&WORLD.id==='temple')){if(WORLD.id!=='clairval'){await goRegion('clairval');G.grace=99}if(!WORLD.int){entrer('guilde');await run(()=>WORLD.int==='guilde'&&G.mode==='world',20)}await at(IX,IZ-4.4);await use(/Parler à Goyah/);await run(()=>G.mode==='world'&&!DLG.on,60);sortir();await run(()=>!WORLD.int&&G.mode==='world',20);out.push('GUILDE rangs '+Object.keys(GU().rw));continue}
+ if(s&&s.t==='stl'&&/Il te faut/.test(g[0])){const A=WORLD.C.arene;for(let i=0;i<2;i++){healAll();await at(A[0]+(i?4.1:-4.1),A[1]+3);await use(/Parler à/)}healAll();await at(A[0],A[1]-2.2);await use(/Parler à/);out.push('BADGE '+Object.keys(GU().b));continue}
+ if(s&&s.t==='stl'){await at(g[1][0]+.3,g[1][1]+1.7);await use(/Réveiller/);out.push('stele '+(G.L.si&7)+' '+WORLD.id+' '+G.mode);continue}
  if(!g[1])continue;await at(g[1][0]+(s&&(s.t==='boss'||s.t==='leg')?0:.9),g[1][1]+(s&&s.t==='boss'?4:1));if(G.mode!=='world')continue;await use(/./);}
 out.push(...BOT.log,'st '+JSON.stringify(G.L.st)+' mounts '+JSON.stringify(G.L.mounts)+' rp '+G.L.rp+' ₽'+G.L.money+' joué '+G.played.toFixed(0)+'s fin visible? '+!document.querySelector('#fin').hidden);return out});
 console.log(L.join('\n'));await b.close();console.log('erreurs',T.errs.length)})();
