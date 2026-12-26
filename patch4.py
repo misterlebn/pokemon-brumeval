@@ -53,6 +53,6 @@ open(g,'w',encoding='utf8').write(q)
 
 # V00.15 : niveaux et evolutions (src/niveaux.js)
 q=open(g,encoding='utf8').read()
-for a,b in[("['p74',13],['p104',14],['p75',14],['p95',15]","['p74',13],['p104',14],['p111',14],['p95',15]"),("const lv=Math.max(...n.tm.map(t=>t[1]));","const lv=nivT(n.k,n.tm);")]:
+for a,b in[("['p74',13],['p104',14],['p75',14],['p95',15]","['p74',15],['p104',16],['p111',16],['p95',18]"),("['p54',10],['p60',10],['p120',12]","['p54',12],['p60',13],['p120',15]"),("const lv=Math.max(...n.tm.map(t=>t[1]));","const lv=nivT(n.k,n.tm);")]:
  assert q.count(a)==1,a;q=q.replace(a,b)
 open(g,'w',encoding='utf8').write(q)

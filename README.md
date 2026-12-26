@@ -2,7 +2,7 @@
 
 Aventure en 2,5D sur navigateur (WebGL 2) : 6 régions en 3D, personnages en pixels, 493 Pokémon, captures en exploration, quatre Monarques aux combats tous différents, 10 grandes quêtes à étapes, 50 missions, un personnage à ton nom (femme ou homme), un rival, 16 intérieurs à visiter, 12 badges à gagner dans les villages, une Guilde et son Maître, une aventure en 6 chapitres contre la Team Rocket, une maison et un jardin à décorer, un champ, la pêche, des courses et des trésors cachés. Après l'histoire : revanches des Champions, souvenirs des Monarques et Tour de combat.
 
-Version V00.15. Jouer : https://misterlebn.github.io/pokemon-eveil-des-monarques/ ou ouvrir `index.html` dans un navigateur récent, en gardant les dossiers `combat/` et `film/` à côté. Aucune installation.
+Version V00.16. Jouer : https://misterlebn.github.io/pokemon-eveil-des-monarques/ ou ouvrir `index.html` dans un navigateur récent, en gardant les dossiers `combat/` et `film/` à côté. Aucune installation.
 
 - **Bouger** : ZQSD ou flèches, Maj (courir), Espace (agir ou sauter), X (rouler), C (s'accroupir), V (monture).
 - **Capturer** : la souris vise, clic ou F lance la Ball. R change de Ball, B lance une baie, T change de baie. Au doigt, toucher le Pokémon.
