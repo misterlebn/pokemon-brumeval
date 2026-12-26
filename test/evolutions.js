@@ -1,0 +1,5 @@
+const fs=require('fs');(async()=>{const T=await require('./h.js')({vp:{width:320,height:180}});const L=[];for(const f of process.argv.slice(2)){const s=fs.readFileSync(f,'utf8');s.split('\n').forEach((l,i)=>{for(const m of l.matchAll(/\['(p\d+)',(\d+)(?:,'[^']*')?\]/g))L.push([f+':'+(i+1),m[1],+m[2]])})}
+console.log(L.length,'couples');console.log(await T.ev(L=>{const fr={};for(const p in SP){const e=SP[p].evo;if(e)for(const q of[].concat(e[1]))fr[q]=[p,e[0]]}window.req=p=>fr[p]?Math.max(fr[p][1],req(fr[p][0])):1;return L.filter(([f,p,l])=>SP[p]&&l>=5&&l<req(p)).map(([f,p,l])=>`${f} ${SP[p].n} ${p} niv ${l}, évolue à ${req(p)}`).join('\n')+'\nevo ex '+JSON.stringify(SP.p353.evo)+JSON.stringify(SP.p133.evo)},L));
+console.log(await T.ev(()=>{const o=[];for(const b in BIO)for(const c of['j','u'])for(const[q]of BIO[b][c])if(SP[q]&&req(q)>BIO[b].lv[1])o.push(b+' '+SP[q].n+' '+BIO[b].lv+' '+req(q));return 'sauvages trop evolues : '+(o.join(', ')||'aucun')}));
+console.log(await T.ev(()=>JSON.stringify(LEGS)));
+await T.b.close()})()

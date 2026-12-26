@@ -4,23 +4,23 @@ const STL={
 marais:{g:[1.3,.6,2],l:'autour de Drascore',s:[
  {n:'Stèle des Murmures',k:'chef',p:[[84,116],[80,124],[84,92]],tx:'« Quand la terre était jeune, chaque pays reçut un gardien. Ici, ce fut Drascore, qui marche sous la vase. »'},
  {n:'Stèle des Racines',k:'village',p:[[54,70],[60,72],[43,59],[40,51]],tx:'« Le gardien dort, et le marais respire. S\'il se réveille en colère, c\'est que quelqu\'un a touché au ciel. »'},
- {n:'Stèle du Bois Mort',k:'garde',sp:'p342',lv:27,p:[[122,58],[110,69],[126,112],[116,36]],tx:'« Trois pierres tiennent le voile. Celui qui les réveille a le droit d\'entrer, et le devoir d\'apaiser. »'}]},
+ {n:'Stèle du Bois Mort',k:'garde',sp:'p342',lv:30,p:[[122,58],[110,69],[126,112],[116,36]],tx:'« Trois pierres tiennent le voile. Celui qui les réveille a le droit d\'entrer, et le devoir d\'apaiser. »'}]},
 cote:{g:[.35,1.3,2.2],l:'du bassin de Léviator',s:[
  {n:'Stèle du Phare',k:'chef',p:[[53,85],[60,76],[62,86]],tx:'« Léviator ne garde pas la mer. Il garde ceux qui rentrent tard. »'},
  {n:'Stèle de l\'Orage',k:'village',p:[[110,60],[104,62],[128,46],[129,38]],tx:'« L\'orage est une question que le ciel pose. Le phare est la réponse. »'},
- {n:'Stèle des Profondeurs',k:'garde',sp:'p91',lv:38,p:[[56,29],[45,42],[70,28]],tx:'« Un soir, un enfant demanda à la mer où finissait le monde. La mer rit. L\'enfant, lui, ne rit pas. »'}]},
+ {n:'Stèle des Profondeurs',k:'garde',sp:'p91',lv:41,p:[[56,29],[45,42],[70,28]],tx:'« Un soir, un enfant demanda à la mer où finissait le monde. La mer rit. L\'enfant, lui, ne rit pas. »'}]},
 volcan:{g:[2.3,.9,.25],l:'autour du cratère',s:[
  {n:'Stèle de la Forge',k:'chef',p:[[76,120],[70,115],[86,119]],tx:'« Le feu fut donné à Maganon pour qu\'il réchauffe, pas pour qu\'il règne. »'},
  {n:'Stèle des Mineurs',k:'village',p:[[122,90],[114,100],[121,71],[106,105]],tx:'« Sous la montagne dort une porte. On la ferma avec des pierres, puis avec des chansons, puis avec l\'oubli. »'},
- {n:'Stèle des Cendres',k:'garde',sp:'p229',lv:50,p:[[37,64],[44,46],[56,38],[118,60]],tx:'« L\'enfant avait grandi. Il demanda au feu pourquoi les Pokémon obéissent aux hommes. Le feu se tut. »'}]},
+ {n:'Stèle des Cendres',k:'garde',sp:'p229',lv:52,p:[[37,64],[44,46],[56,38],[118,60]],tx:'« L\'enfant avait grandi. Il demanda au feu pourquoi les Pokémon obéissent aux hommes. Le feu se tut. »'}]},
 gel:{g:[.6,1.3,2.1],l:'autour de Mammochon',s:[
  {n:'Stèle du Foyer',k:'chef',p:[[78,121],[84,113],[88,101]],tx:'« Mammochon a connu le premier hiver. Il n\'en parle pas. »'},
  {n:'Stèle des Dragons',k:'village',p:[[38,84],[34,66],[42,92],[48,98]],tx:'« Les dragons refusèrent de garder un pays. Ils dirent : nous garderons le ciel. »'},
- {n:'Stèle du Silence',k:'garde',sp:'p478',lv:61,p:[[124,54],[118,40],[100,33]],tx:'« L\'homme monta jusqu\'ici, seul. Il posa sa question à la neige. Puis il regarda la fente entre deux étoiles. »'}]},
+ {n:'Stèle du Silence',k:'garde',sp:'p478',lv:62,p:[[124,54],[118,40],[100,33]],tx:'« L\'homme monta jusqu\'ici, seul. Il posa sa question à la neige. Puis il regarda la fente entre deux étoiles. »'}]},
 temple:{g:[1.9,1.6,.7],l:'devant l\'escalier du temple',s:[
  {n:'Stèle du Serment',k:'chef',p:[[80,108],[81,99],[79,92]],tx:'« Ici furent cousus le temps et l\'espace. Le fil est solide, mais il n\'aime pas qu\'on tire dessus. »'},
  {n:'Stèle du Vent',k:'village',p:[[120,77],[118,84],[106,89],[96,91]],tx:'« Dialga compte les jours, Palkia compte les pas. Ensemble, ils empêchent le monde de se perdre. »'},
- {n:'Stèle du Premier Jour',k:'garde',sp:'p437',lv:65,p:[[40,70],[41,84],[50,90]],tx:'« Celui qui a tout créé n\'a laissé qu\'une chose sans réponse : une question, et quelqu\'un pour la poser. »'}]}};
+ {n:'Stèle du Premier Jour',k:'garde',sp:'p437',lv:67,p:[[40,70],[41,84],[50,90]],tx:'« Celui qui a tout créé n\'a laissé qu\'une chose sans réponse : une question, et quelqu\'un pour la poser. »'}]}};
 const ETS={};for(const r in STL)ETS[r]=[{v:0},{v:0},{v:0}];
 const TOPS={marais:[Kv.mousse,6,Kv.gris],cote:[Kv.mousse,6,Kv.sable],volcan:[undefined,0,Kv.lave],gel:[Kv.neige,13,Kv.gris],temple:[Kv.mousse,6,Kv.pierre]};
 for(const r in STL)LIEUX[r].unshift(...STL[r].s.map((q,i)=>({n:q.n,R:2.5,h:1,p:q.p,o:[['stele3',{g:STL[r].g,c:TOPS[r][2],top:TOPS[r][0],tt:TOPS[r][1],st:ETS[r][i]},0,-1],['toro',{},-1.75,-.35,0,.8],['toro',{},1.75,-.35,0,.8]]})));
@@ -45,7 +45,7 @@ async function reveilS(r,i){const q=STL[r].s[i],d=STORY[r].n.split(',')[0];G.mod
  if(eveil(r,i)){await lis();G.mode='world';G.lock=.4;return}
  if(stp(r)<IDS[r]){await DLG.say(null,q.n,['La pierre est froide, et couverte de brume.',`Elle s'éveillera quand ${d} te fera confiance.`]);G.mode='world';G.lock=.4;return}
  if(manque(r,i)){const V=VC[r],n=V.n.split(',')[0],b=BDG.find(z=>z[1]===n)[0];await DLG.say(null,q.n,[`Un creux dans la pierre a la forme d'un badge. Le ${b}.`,`Il faut battre ${n}. Son terrain est ici : ${V.lieu}.`]);G.mode='world';G.lock=.4;hud();return}
- if(q.k==='garde'){if(!enForme()){toast('Tes Pokémon ont besoin de repos.');G.mode='world';G.lock=.4;return}const c=await choose(`${q.n} : quelque chose la garde, niveau ${q.lv}`,['Approcher','Me préparer encore']);if(c){G.mode='world';G.lock=.4;return}AU.s('brume');await DLG.say(null,null,[`Un ${SP[q.sp].n} aux yeux violets se dresse devant la pierre. Un éclat de cristal est planté dans son dos.`]);const w=await battle({foes:[mkC(q.sp,q.lv,{hpx:1.55})],wild:1,mono:1,boss:1,x:p[0],z:p[1]+2.4});if(w!=='win'){hud();return}G.mode='cine';await DLG.say(null,null,[`Le cristal tombe en poussière. ${SP[q.sp].n} secoue la tête, te regarde, et s'en va sans bruit.`])}
+ if(q.k==='garde'){if(!enForme()){toast('Tes Pokémon ont besoin de repos.');G.mode='world';G.lock=.4;return}const c=await choose(`${q.n} : quelque chose la garde, niveau ${nivS(q.sp,q.lv)}`,['Approcher','Me préparer encore']);if(c){G.mode='world';G.lock=.4;return}AU.s('brume');await DLG.say(null,null,[`Un ${SP[q.sp].n} aux yeux violets se dresse devant la pierre. Un éclat de cristal est planté dans son dos.`]);const w=await battle({foes:[mkC(q.sp,q.lv,{hpx:1.55})],wild:1,mono:1,boss:1,x:p[0],z:p[1]+2.4});if(w!=='win'){hud();return}G.mode='cine';await DLG.say(null,null,[`Le cristal tombe en poussière. ${SP[q.sp].n} secoue la tête, te regarde, et s'en va sans bruit.`])}
  else if(q.k==='chef')await DLG.say(null,q.n,[STORY[r].badge?`Tu poses le ${STORY[r].badge} contre la pierre. Elle le reconnaît.`:`La pierre reconnaît celui que ${d} a laissé passer.`]);
  else await DLG.say(null,q.n,[`Le ${BDG.find(z=>z[1]===VC[r].n.split(',')[0])[0]} entre dans le creux, juste comme il faut.`]);
  /* on enregistre d'abord : fermer le jeu pendant la scene ne fait rien perdre */

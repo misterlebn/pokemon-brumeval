@@ -50,3 +50,9 @@ q=open(g,encoding='utf8').read()
 for a,b in[('<select id="opt-q"><option value="0">','<select id="opt-q"><option value="3">Automatique</option><option value="0">'),("$('#opt-q').value=G.opt.q;$('#opt-q').onchange=e=>{G.opt.q=+e.target.value;G.autoQ=0;quality(G.opt.q)}","$('#opt-q').value=choixQ();$('#opt-q').onchange=e=>metsQ(+e.target.value)")]:
  assert q.count(a)==1,a;q=q.replace(a,b)
 open(g,'w',encoding='utf8').write(q)
+
+# V00.15 : niveaux et evolutions (src/niveaux.js)
+q=open(g,encoding='utf8').read()
+for a,b in[("['p74',13],['p104',14],['p75',14],['p95',15]","['p74',13],['p104',14],['p111',14],['p95',15]"),("const lv=Math.max(...n.tm.map(t=>t[1]));","const lv=nivT(n.k,n.tm);")]:
+ assert q.count(a)==1,a;q=q.replace(a,b)
+open(g,'w',encoding='utf8').write(q)
