@@ -6,7 +6,7 @@ for(let it=0;it<140;it++){const g=goal();const key=g[0]+WORLD.id;if(key===last){
  if(G.mode!=='world')await run(()=>G.mode==='world',60);
  if(/étoile de recherche/.test(g[0])){G.L.rp+=400;continue}
  if(/Pokédex/.test(g[0]))break;
- let r=ORD.find(q=>!fini(q)),s=r&&r!=='clairval'?cur(r):null;if(G.team.length===1)G.team.push(mkC('p60',9));if(G.team.length){lvl(({clairval:24,marais:36,cote:48,volcan:60,gel:72,temple:80})[r||'temple']);healAll()}
+ let r=ORD.find(q=>!fini(q)),s=r&&r!=='clairval'?cur(r):null;if(G.team.length===1)G.team.push(mkC('p43',9));if(G.team.length){lvl(({clairval:24,marais:36,cote:48,volcan:60,gel:72,temple:80})[r||'temple']);healAll()}
  const W=s&&s.t==='fin'||!G.L.ch?'clairval':r;if(WORLD.id!==W){await goRegion(W);G.grace=99;continue}
  if(!G.f.starter&&G.f.intro){await at(g[1][0]+1,g[1][1]);await use(/Observer/);continue}
  if(s&&s.t==='catch'){for(const sp of s.sp)recu(mkC(sp,20),0);G.team.length=Math.min(G.team.length,6);await sim(1);continue}

@@ -6,3 +6,4 @@ o=re.search(r"for f in\((.*?)\)",open('/home/claude/bvl/build.py').read()).group
 open('/tmp/tout.js','w').write('\n'.join(open(f'/home/claude/bvl/src/{f}.js',encoding='utf8').read() for f in o))
 P
 node --check /tmp/tout.js || { echo "NOMS EN DOUBLE"; exit 1; }
+python3 doublons.py
