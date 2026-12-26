@@ -7,11 +7,12 @@ for(let it=0;it<140;it++){const g=goal();const key=g[0]+WORLD.id;if(key===last){
  if(/étoile de recherche/.test(g[0])){G.L.rp+=400;continue}
  if(/Pokédex/.test(g[0]))break;
  let r=ORD.find(q=>!fini(q)),s=r&&r!=='clairval'?cur(r):null;if(G.team.length===1)G.team.push(mkC('p43',9));if(G.team.length){lvl(({clairval:24,marais:36,cote:48,volcan:60,gel:72,temple:80})[r||'temple']);healAll()}
- const W=s&&s.t==='fin'||!G.L.ch?'clairval':r;if(WORLD.id!==W){await goRegion(W);G.grace=99;continue}
+ const W=s&&s.t==='fin'||!G.L.ch||suiFaire()?'clairval':r;if(suiFaire()&&WORLD.id===W&&G.L.ch){lvl(78);healAll();await at(78,24);if(G.mode==='world')await use(/Suicune/);out.push('SUICUNE sui='+G.L.sui);continue}if(WORLD.id!==W){await goRegion(W);G.grace=99;continue}
  if(!G.f.starter&&G.f.intro){await at(g[1][0]+1,g[1][1]);await use(/Observer/);continue}
  if(s&&s.t==='catch'){for(const sp of s.sp)recu(mkC(sp,20),0);G.team.length=Math.min(G.team.length,6);await sim(1);continue}
  if(s&&s.t==='items'){for(const k in s.need)bs(k,s.need[k])}
  if(s&&s.t==='baron'){onBeat(mkC('p130',40,{al:1}));await sim(1);continue}
+ if(s&&s.t==='lac'&&nLac()<3){for(const[n]of LACS){lvl(85);healAll();const P=legende('p'+n,NIVD[n],80,44);await run(()=>G.mode==='world'&&!BT.on&&!CHO&&!DLG.on,300);out.push('LAC '+n+' '+lacOk(n))}continue}
  if(s&&s.t==='ep'){const d=depEp(s);await at(d[0]+.6,d[1]+.6);findNear();if(!near||near.t!==s.pr){out.push('DEPART '+(near&&near.t));continue}G.lock=0;interact();await sim(.1);const x=await fait();if(x!==true)out.push('EPREUVE '+s.k+' '+x+' '+BOT.why);await run(()=>G.mode==='world'&&!DLG.on,60);continue}
  if(/Guilde/.test(g[0])&&/Goyah/.test(g[0])&&!(s&&s.who==='goyah'&&WORLD.id==='temple')){if(WORLD.id!=='clairval'){await goRegion('clairval');G.grace=99}if(!WORLD.int){entrer('guilde');await run(()=>WORLD.int==='guilde'&&G.mode==='world',20)}await at(IX,IZ-4.4);await use(/Parler à Goyah/);await run(()=>G.mode==='world'&&!DLG.on,60);sortir();await run(()=>!WORLD.int&&G.mode==='world',20);out.push('GUILDE rangs '+Object.keys(GU().rw));continue}
  if(s&&s.t==='stl'&&/Il te faut/.test(g[0])){const A=WORLD.C.arene;for(let i=0;i<2;i++){healAll();await at(A[0]+(i?4.1:-4.1),A[1]+3);await use(/Parler à/)}healAll();await at(A[0],A[1]-2.2);await use(/Parler à/);out.push('BADGE '+Object.keys(GU().b));continue}
