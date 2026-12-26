@@ -56,3 +56,10 @@ q=open(g,encoding='utf8').read()
 for a,b in[("['p74',13],['p104',14],['p75',14],['p95',15]","['p74',15],['p104',16],['p111',16],['p95',18]"),("['p54',10],['p60',10],['p120',12]","['p54',12],['p60',13],['p120',15]"),("const lv=Math.max(...n.tm.map(t=>t[1]));","const lv=nivT(n.k,n.tm);")]:
  assert q.count(a)==1,a;q=q.replace(a,b)
 open(g,'w',encoding='utf8').write(q)
+
+# V00.18 : le badge juste apres la victoire, avant les dialogues et la stele
+q=open(g,encoding='utf8').read()
+for a,b in[("f[n.g]=1;await S(n.k+'1');","f[n.g]=1;save();await badgeVue({foret:'Badge Prisme',lac:'Badge Cascade',ruines:'Badge Roche'}[n.g]);await S(n.k+'1');"),
+("toast(`Tu obtiens le ${{foret:'Badge Prisme',lac:'Badge Cascade',ruines:'Badge Roche'}[k]} !`+(n<3?` Encore ${3-n} stèle${n<2?'s':''}.`:' Les trois stèles brillent.')","toast((n<3?`La stèle s'éveille. Encore ${3-n} stèle${n<2?'s':''}.`:'Les trois stèles brillent.')")]:
+ assert q.count(a)==1,a;q=q.replace(a,b)
+open(g,'w',encoding='utf8').write(q)

@@ -11,9 +11,9 @@ for(const r of['marais','cote','volcan','gel','clairval']){
  ok(r,z.fini&&z.reste<22&&z.mode==='world'&&!z.GDE&&!BLK(z)&&(r==='clairval'||y.vu),{...x,...y,...z})}
 function BLK(z){return z.ZBL>3}
 /* gardiens des lacs */
-const L=await ev(async()=>{for(const q of['marais','cote','volcan','gel'])G.L.st[q]=8;G.L.sui=1;await goRegion('temple');G.L.st.temple=4;G.L.lac={};G.L.leg={};calme();const o=[goal()];await goRegion('volcan');o.push(goal());await goRegion('temple');poser(80,40);calme();await sim(.3);findNear();o.push(near&&near.t);const b0=battle,c0=choose;battle=async()=>'win';choose=async()=>0;for(const[n]of LACS)await legende('p'+n,NIVD[n],80,44);battle=b0;choose=c0;await sim(.3);o.push(goal(),G.L.lac);G.mode='world';findNear();o.push(near&&near.t);G.lock=0;near.f();await sim(4);return o});console.log(JSON.stringify(L));
+const L=await ev(async()=>{for(const q of['marais','cote','volcan','gel'])G.L.st[q]=9;G.L.sui=1;rokF().gio=1;await goRegion('temple');G.L.st.temple=5;G.L.lac={};G.L.leg={};calme();const o=[goal()];await goRegion('volcan');o.push(goal());await goRegion('temple');poser(80,40);calme();await sim(.3);findNear();o.push(near&&near.t);const b0=battle,c0=choose;battle=async()=>'win';choose=async()=>0;for(const[n]of LACS)await legende('p'+n,NIVD[n],80,44);battle=b0;choose=c0;await sim(.3);o.push(goal(),G.L.lac);G.mode='world';findNear();o.push(near&&near.t);G.lock=0;near.f();await sim(4);return o});console.log(JSON.stringify(L));
 if(img)await shot('g_lac1');await ev(()=>sim(7.5));if(img)await shot('g_lac2');
-const f=await ev(async()=>{await until(()=>G.mode==='world',30);return[stp('temple'),goal(),CI.on]});ok('gardiens',L[2]==='Regarder la faille'&&L[5]==='Appeler les trois gardiens'&&f[0]===5&&!f[2],f);
+const f=await ev(async()=>{await until(()=>G.mode==='world',30);return[stp('temple'),goal(),CI.on]});ok('gardiens',L[2]==='Regarder la faille'&&L[5]==='Appeler les trois gardiens'&&f[0]===6&&!f[2],f);
 /* recharger pendant : rien ne se perd ; anciennes parties V00.16 */
-const s=await ev(()=>[[4,4],[5,6],[6,7],[7,8],[3,3]].map(([a,b])=>{const o=migS({L:{sv:14,st:{gel:8,temple:a}}});return[o.L.st.temple===b,migS(o).L.st.temple===b]}));ok('anciennes parties',s.flat().every(Boolean),s);
+const s=await ev(()=>[[4,5],[5,7],[6,8],[7,9],[3,4],[2,2]].map(([a,b])=>{const o=migS({L:{sv:14,st:{gel:8,temple:a}}});return[o.L.st.temple===b,migS(o).L.st.temple===b]}));ok('anciennes parties',s.flat().every(Boolean),s);
 console.log('KO',ko,errs);await b.close()})()

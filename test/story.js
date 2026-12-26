@@ -12,6 +12,7 @@ for(let it=0;it<140;it++){const g=goal();const key=g[0]+WORLD.id;if(key===last){
  if(s&&s.t==='catch'){for(const sp of s.sp)recu(mkC(sp,20),0);G.team.length=Math.min(G.team.length,6);await sim(1);continue}
  if(s&&s.t==='items'){for(const k in s.need)bs(k,s.need[k])}
  if(s&&s.t==='baron'){onBeat(mkC('p130',40,{al:1}));await sim(1);continue}
+ if(s&&s.t==='roc'){healAll();const P=posR();await at(P[0],P[1]+3.4);await run(()=>G.mode==='world'&&!DLG.on&&!CHO&&!BT.on&&(cur(r)!==s),200);out.push('ROCKET '+r+' '+(cur(r)!==s)+' badges '+nBdg());continue}
  if(s&&s.t==='lac'&&nLac()<3){for(const[n]of LACS){lvl(85);healAll();const P=legende('p'+n,NIVD[n],80,44);await run(()=>G.mode==='world'&&!BT.on&&!CHO&&!DLG.on,300);out.push('LAC '+n+' '+lacOk(n))}continue}
  if(s&&s.t==='ep'){const d=depEp(s);await at(d[0]+.6,d[1]+.6);findNear();if(!near||near.t!==s.pr){out.push('DEPART '+(near&&near.t));continue}G.lock=0;interact();await sim(.1);const x=await fait();if(x!==true)out.push('EPREUVE '+s.k+' '+x+' '+BOT.why);await run(()=>G.mode==='world'&&!DLG.on,60);continue}
  if(/Guilde/.test(g[0])&&/Goyah/.test(g[0])&&!(s&&s.who==='goyah'&&WORLD.id==='temple')){if(WORLD.id!=='clairval'){await goRegion('clairval');G.grace=99}if(!WORLD.int){entrer('guilde');await run(()=>WORLD.int==='guilde'&&G.mode==='world',20)}await at(IX,IZ-4.4);await use(/Parler à Goyah/);await run(()=>G.mode==='world'&&!DLG.on,60);sortir();await run(()=>!WORLD.int&&G.mode==='world',20);out.push('GUILDE rangs '+Object.keys(GU().rw));continue}

@@ -7,7 +7,7 @@ volcan:['La cendre s\'écarte toute seule. Une crinière de fumée, un regard de
 gel:['Un éclair tombe sans aucun bruit. Là où il a touché la neige, Raikou se tient debout.','Il gronde tout bas, vers le sud. Quelque chose l\'inquiète, et ce n\'est pas Mammochon.']};
 const gdF=()=>G.L.gd||(G.L.gd={}),nomB=r=>SP[GDB[r]].n;
 /* le but du guide : le Monarque de la region, une fois le voile leve */
-const gdBut=()=>{const r=WORLD.id;if(!GDB[r]||WORLD.int||gdF()[r])return null;if(r==='clairval')return suiFaire()&&!G.L.leg[243]?SUI.mons:null;const s=cur(r);return s&&s.t==='boss'?STORY[r].mons:null};
+const gdBut=()=>{const r=WORLD.id;if(!GDB[r]||WORLD.int||gdF()[r])return null;if(r==='clairval')return suiFaire()&&!G.L.leg[243]?SUI.mons:null;const s=cur(r);return s&&(s.t==='boss'||s.t==='roc')?STORY[r].mons:null};
 /* distance a pied jusqu'au Monarque, case par case : calculee une seule fois par region */
 function champG(M){const W=WORLD,N=161;if(W.gdc)return W.gdc;const D=new Float32Array(N*N).fill(1e9),L=new Uint8Array(N*N),H=new Float32Array(N*N);for(let j=6;j<N-6;j++)for(let i=6;i<N-6;i++){const k=j*N+i;if(!W.blocked(i,j,.38)){L[k]=1;H[k]=W.h(i,j)}}
  let q=[];for(let r=0;r<5&&!q.length;r++)for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++){const k=Math.round(M.z+b)*N+Math.round(M.x+a);if(L[k]){L[k]=2;D[k]=Math.hypot(a,b);q.push(k)}}
@@ -20,17 +20,17 @@ const eclatG=(x,z,r)=>{const c={p245:[.7,1.5,2],p244:[2.2,1,.3],p243:[2.1,1.9,.5
 const posG=(F,k0,n)=>{let k=k0;for(let i=0;i<n;i++)k=descG(F,k);return k};
 /* premiere apparition dans une region : quelques mots, puis il s'en va */
 async function croiseB(r,x,z){gdF()['v'+r]=1;const e=GDE={r,x,z,dir:dirOf(G.p.x-x,G.p.z-z),up:0,sc:1};G.mode='cine';G.p.mv=0;G.p.dir=dirOf(x-G.p.x,z-G.p.z);try{eclatG(x,z,r);G.camO={x:mix(G.p.x,x,.7),z:mix(G.p.z,z,.7),d:10.5,p:.30,y:1.4,yaw:R.cam.yaw};await wait(.9);AU.cri(GDB[r]);await wait(.7);await DLG.say(null,null,GDT[r]);AU.s('vent');const a=Math.atan2(80-x,24-z),x0=x,z0=z;await anim(.9,u=>{e.dir=a;e.x=x0+Math.sin(a)*u*13;e.z=z0+Math.cos(a)*u*13;e.up=Math.sin(u*Math.PI*.5)*5;if(rnd()<.8)part({x:e.x,y:hy(e.x,e.z)+e.up+.6,z:e.z,s:.26,s1:.02,c:[1,1.3,1.7],l:.9,ta:1})})}finally{GDE=null;G.camO=null;G.mode='world';G.lock=.4;save()}}
-async function adieuB(r){const e=GDE;gdF()[r]=1;e.fin=1;AU.cri(GDB[r]);floatTop(r==='clairval'?'Raikou s\'arrête. Suicune est juste devant.':`${nomB(r)} s'arrête. ${STORY[r].mons.n.split(',')[0]} est juste devant.`,1);const x0=e.x,z0=e.z,a=e.dir+1.5;await anim(.9,u=>{e.dir=a;e.x=x0+Math.sin(a)*u*12;e.z=z0+Math.cos(a)*u*12;e.up=Math.sin(u*Math.PI*.5)*5});if(GDE===e)GDE=null;save()}
+async function adieuB(r){const e=GDE;gdF()[r]=1;e.fin=1;AU.cri(GDB[r]);floatTop(r==='clairval'?'Raikou s\'arrête. Suicune est juste devant.':`${nomB(r)} s'arrête. ${cur(r)&&cur(r).t==='roc'?'La Team Rocket':STORY[r].mons.n.split(',')[0]} est juste devant.`,1);const x0=e.x,z0=e.z,a=e.dir+1.5;await anim(.9,u=>{e.dir=a;e.x=x0+Math.sin(a)*u*12;e.z=z0+Math.cos(a)*u*12;e.up=Math.sin(u*Math.PI*.5)*5});if(GDE===e)GDE=null;save()}
 let gdT=0;
 const tickU=tickL;tickL=function(dt){tickU(dt);const r=WORLD.id,p=G.p;if(GDE&&GDE.r!==r)GDE=null;if(G.mode!=='world'||WORLD.int||!GDB[r]||G.ep||G.cc||G.po||G.sa||BT.on||CI.on||DLG.on||CHO||G.vol||GDE&&GDE.fin)return;
  /* premiere apparition : apres la premiere etape, sur un chemin degage, loin des dangers */
  if(GDT[r]&&!gdF()['v'+r]&&!gdF()[r]&&stp(r)>=1&&!fini(r)){if((gdT-=dt)>0)return;gdT=.6;const c=WORLD.C.start;if(Math.hypot(p.x-c[0],p.z-c[1])<22||!hy(p.x,p.z)||WORLD.h(p.x,p.z)<0||G.wild.some(w=>w.st!=='erre'&&w.st!=='mange'&&Math.hypot(w.x-p.x,w.z-p.z)<14)||near)return;for(let k=0;k<10;k++){const a=R.cam.yaw+Math.PI+(k%2?1:-1)*k*.16,x=p.x+Math.sin(a)*5.2,z=p.z+Math.cos(a)*5.2;if(!WORLD.blocked(x,z,.9)&&!WORLD.decor.some(d=>!d.off&&(Math.hypot(d.x-x,d.z-z)<2||Math.hypot(d.x-x-Math.sin(R.cam.yaw)*2.4,d.z-z-Math.cos(R.cam.yaw)*2.4)<2.4))&&Math.abs(WORLD.h(x,z)-WORLD.h(p.x,p.z))<1){croiseB(r,x,z);return}}return}
  const M=gdBut();if(!M){GDE=null;return}const F=champG(M),kp=cellG(F,p.x,p.z);if(kp<0){GDE=null;return}const dp=F.D[kp];
- if(dp<13&&!GDE){gdF()[r]=1;return}
+ const FD=cur(r)&&cur(r).t==='roc'?21:10;if(dp<FD+3&&!GDE){gdF()[r]=1;return}
  let e=GDE;if(!e||Math.hypot(e.x-p.x,e.z-p.z)>24||e.d>dp+1.5){const k=posG(F,kp,5);if(e)eclatG(e.x,e.z,r);e=GDE={r,x:k%F.N,z:k/F.N|0,k,d:F.D[k],dir:0,up:0,an:0};eclatG(e.x,e.z,r);if(!gdF()['d'+r]){gdF()['d'+r]=1;AU.cri(GDB[r]);floatTop(`${nomB(r)} t'attend. Suis-le !`,1)}}
- const ec=Math.hypot(e.x-p.x,e.z-p.z);e.d=F.D[e.k];if(e.d<10){e.co=0;e.dir=turn(e.dir,dirOf(p.x-e.x,p.z-e.z),dt*6);if(ec<6)adieuB(r);return}
+ const ec=Math.hypot(e.x-p.x,e.z-p.z);e.d=F.D[e.k];if(e.d<FD){e.co=0;e.dir=turn(e.dir,dirOf(p.x-e.x,p.z-e.z),dt*6);if(ec<6)adieuB(r);return}
  e.co=e.co?ec<6.6:ec<4.6;if(!e.co){e.dir=turn(e.dir,dirOf(p.x-e.x,p.z-e.z),dt*6);e.up=0;return}
- let v=9.5*dt;for(let i=0;i<4&&v>0;i++){const n=descG(F,e.k),X=n%F.N,Z=n/F.N|0,d=Math.hypot(X-e.x,Z-e.z);if(d<=v){e.x=X;e.z=Z;e.k=n;v-=d;if(F.D[n]<10)break}else{e.x+=(X-e.x)/d*v;e.z+=(Z-e.z)/d*v;e.dir=turn(e.dir,dirOf(X-e.x,Z-e.z),dt*9);v=0}}e.an+=dt;e.up=Math.abs(Math.sin(e.an*7))*.35;
+ let v=9.5*dt;for(let i=0;i<4&&v>0;i++){const n=descG(F,e.k),X=n%F.N,Z=n/F.N|0,d=Math.hypot(X-e.x,Z-e.z);if(d<=v){e.x=X;e.z=Z;e.k=n;v-=d;if(F.D[n]<FD)break}else{e.x+=(X-e.x)/d*v;e.z+=(Z-e.z)/d*v;e.dir=turn(e.dir,dirOf(X-e.x,Z-e.z),dt*9);v=0}}e.an+=dt;e.up=Math.abs(Math.sin(e.an*7))*.35;
  if(rnd()<dt*16)part({x:e.x+rnd(-.4,.4),y:hy(e.x,e.z)+rnd(.1,1),z:e.z,vy:rnd(.2,.7),s:.16,s1:.01,c:{p245:[.7,1.5,2],p244:[2.2,1,.3],p243:[2.1,1.9,.5]}[GDB[r]],l:rnd(.6,1.3),ta:1})};
 const compW=composeL;composeL=function(){compW();const e=GDE;if(!e||BT.on||CI.on||G.bo||WORLD.int||G.mode==='title')return;const k=GDB[e.r],o={s:1.55,up:e.up||0};cbEnt(k,e.x,e.z,e.dir,0,o)||drawEnt(k,e.x,e.z,e.dir,0,o)};
 /* ---- les trois gardiens des lacs ---- */

@@ -16,7 +16,7 @@ finalB=async function(){if(G.f.cerf||CI.on)return;const c=R.cam,k={dist:c.dist},
  G.mode='cine';await DLG.say(null,null,['Dans la neige, là où il se tenait, l\'eau d\'une flaque est restée claire.','Le Professeur Chen doit savoir ce que tout cela veut dire.']);hud();save();G.mode='world';G.lock=.4};
 /* le combat : ce que monarque() attend d'une region */
 const SUI={n:'Suicune',mons:{sp:'p245',n:'Suicune, Monarque de Clairval',lv:70,x:78,z:20},mount:null,
- tx:['Suicune baisse la tête. Un dernier éclat violet glisse de son front, et se change en eau claire.','Depuis la première nuit, il courait d\'une région à l\'autre pour purifier les cristaux. Il en avait trop pris sur lui.','Ce n\'est pas la brume qui t\'avait déposé{|e} à Clairval. C\'est Suicune qui t\'avait choisi{|e}, pour le jour où il ne tiendrait plus.','Les cinq Monarques d\'Orvane sont apaisés. Au nord, la brume s\'ouvre sur les Colonnes Lances.'],
+ tx:['Suicune baisse la tête. Un dernier éclat violet glisse de son front, et se change en eau claire.','Depuis la première nuit, il courait d\'une région à l\'autre pour purifier les cristaux. Il en avait trop pris sur lui.','Ce n\'est pas la brume qui t\'avait déposé{|e} à Clairval. C\'est Suicune qui t\'avait choisi{|e}, pour le jour où il ne tiendrait plus.','Les cinq Monarques d\'Orvane sont apaisés. Au loin, la brume s\'ouvre sur les Colonnes Lances.'],
  fin(){G.L.sui=1;hud();save()}};
 /* une fois l'histoire finie, son souvenir se reveille comme celui des autres */
 const souvM=()=>WORLD.id==='clairval'&&!WORLD.int&&FIN_()&&!G.npc.some(n=>Math.hypot(n.x-SUI.mons.x,n.z-SUI.mons.z)<7)?SUI.mons:null;
