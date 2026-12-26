@@ -131,7 +131,7 @@ const RAW=[
 [130,"Léviator","eau vol",[95,125,79,81],0.33,"curieux",0,"Personne ne se moque plus de lui.",0,0],
 [131,"Lokhlass","eau glace",[130,85,80,60],0.38,"curieux",0,"",0,0],
 [132,"Métamorph","normal",[48,48,48,48],0.72,"curieux",0,"",0,0],
-[133,"Évoli","normal",[55,55,50,55],0.67,"curieux",[20,[134,135,136,196,197,470,471]],"Il peut devenir trois Pokémon différents. Lui-même ne sait pas lequel.",0,0],
+[133,"Évoli","normal",[55,55,50,55],0.67,"curieux",[20,[134,135,136,196,197,470,471]],"Il peut devenir sept Pokémon différents. Lui-même ne sait pas lequel.",0,0],
 [134,"Aquali","eau",[130,110,60,65],0.36,"curieux",0,"Il se fond dans l'eau du lac et disparaît.",0,0],
 [135,"Voltali","elec",[65,110,60,130],0.36,"charge",0,"Quand il s'énerve, son pelage se dresse comme des aiguilles.",0,0],
 [136,"Pyroli","feu",[65,130,60,65],0.45,"charge",0,"Son souffle est chaud comme un four à pain.",0,0],

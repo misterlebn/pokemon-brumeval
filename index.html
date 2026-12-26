@@ -55,7 +55,7 @@ small{font-size:14px;opacity:.85}
 
 .l2 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.cat b{overflow-wrap:anywhere}
 </style>
-<section id="title"><div id="tcol"><h1><span class="pk">Pokémon</span><span class="or">L'Éveil <br><span class="nb">des Monarques</span></span></h1><p id="tag">Le ciel s'est fendu, et les gardiens des cinq régions ne reconnaissent plus personne. À toi de les apaiser.</p><div id="tbtn"><div id="load"><b></b></div><small id="lt">Les Pokémon se réveillent</small></div><div id="tpan" hidden></div><p id="err" hidden></p></div><footer>Jeu de fan non officiel, V00.19</footer></section><div id="noir"></div><div id="cine" hidden><div id="gen" hidden></div><div id="logo"><span class="pk">Pokémon</span><span class="or">L'Éveil <br><span class="nb">des Monarques</span></span></div><p id="cap" role="status"></p><button id="skip">Passer</button></div>
+<section id="title"><div id="tcol"><h1><span class="pk">Pokémon</span><span class="or">L'Éveil <br><span class="nb">des Monarques</span></span></h1><p id="tag">Le ciel s'est fendu, et les gardiens des cinq régions ne reconnaissent plus personne. À toi de les apaiser.</p><div id="tbtn"><div id="load"><b></b></div><small id="lt">Les Pokémon se réveillent</small></div><div id="tpan" hidden></div><p id="err" hidden></p></div><footer>Jeu de fan non officiel, V00.20</footer></section><div id="noir"></div><div id="cine" hidden><div id="gen" hidden></div><div id="logo"><span class="pk">Pokémon</span><span class="or">L'Éveil <br><span class="nb">des Monarques</span></span></div><p id="cap" role="status"></p><button id="skip">Passer</button></div>
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;z-index:4;transition:opacity .3s}.fight #hud,.cine #hud{opacity:0}
 #goal{position:absolute;left:18px;top:16px;max-width:min(400px,calc(100vw - 190px));background:var(--pan);border-radius:8px;padding:9px 15px;border-left:0;font-weight:700}#goal small{display:block;color:var(--saf);opacity:1;font-weight:700}
@@ -1116,7 +1116,7 @@ const RAW=[
 [130,"Léviator","eau vol",[95,125,79,81],0.33,"curieux",0,"Personne ne se moque plus de lui.",0,0],
 [131,"Lokhlass","eau glace",[130,85,80,60],0.38,"curieux",0,"",0,0],
 [132,"Métamorph","normal",[48,48,48,48],0.72,"curieux",0,"",0,0],
-[133,"Évoli","normal",[55,55,50,55],0.67,"curieux",[20,[134,135,136,196,197,470,471]],"Il peut devenir trois Pokémon différents. Lui-même ne sait pas lequel.",0,0],
+[133,"Évoli","normal",[55,55,50,55],0.67,"curieux",[20,[134,135,136,196,197,470,471]],"Il peut devenir sept Pokémon différents. Lui-même ne sait pas lequel.",0,0],
 [134,"Aquali","eau",[130,110,60,65],0.36,"curieux",0,"Il se fond dans l'eau du lac et disparaît.",0,0],
 [135,"Voltali","elec",[65,110,60,130],0.36,"charge",0,"Quand il s'énerve, son pelage se dresse comme des aiguilles.",0,0],
 [136,"Pyroli","feu",[65,130,60,65],0.45,"charge",0,"Son souffle est chaud comme un four à pain.",0,0],
@@ -2202,7 +2202,7 @@ async function strike(a,b,k,mine){const m=MV[k],B=BT;a.el-=m.c;plates();shotB(mi
 async function faint(a){AU.s('ko');AU.cri(a.c.sp,{bas:1});await say(`${SP[a.c.sp].n} n'en peut plus.`,.4);const p=pos(a,.5)();await anim(.7,u=>{a.lean=u*.5;a.sc=1-u*u;a.fl=u*.3;if(rnd()<.7)part({x:p[0]+rnd(-.4,.4),y:p[1]+rnd(-.3,.4),z:p[2],vy:rnd(.6,1.6),s:.13,s1:.01,c:[1.1,1.4,1.5],l:1})});a.gone=true;a.fl=0;a.lean=0}
 async function gainXp(foe){const base=(BT.tr?1.35:1)*(BT.boss?2.2:1);for(const c of G.team){if(c.hp<=0)continue;const act=c===BT.A.c;const x=xpGain(foe.lv,c.lv,base*(act?1:.8)*(foe.al?1.8:1)*(c.it==='oeuf'?1.4:1));c.xp+=x;if(act){await say(`${SP[c.sp].n} gagne ${x} points d'expérience.`,.75);plates()}if(c.lv>=100)c.xp=0;while(c.xp>=xpNext(c.lv)&&c.lv<100){c.xp-=xpNext(c.lv);const h=maxHp(c);c.lv++;c.hp+=maxHp(c)-h;if(act){AU.s('niveau');floatT(pos(BT.A,1.2),'Niveau '+c.lv,'per',1.5,60);const p=pos(BT.A,.2)();for(let i=0;i<34;i++){const q=i*.42;part({x:p[0]+Math.cos(q)*.8,y:BT.A.y+i*.03,z:p[2]+Math.sin(q)*.8,vy:rnd(1,2.4),s:.12,s1:.01,c:[1.7,1.35,.5],l:1})}plates();await wait(.75)}else toast(`${SP[c.sp].n} passe niveau ${c.lv}`);
    for(const[l,k]of SP[c.sp].m)if(l===c.lv&&!c.mv.includes(k)){const o=appr(c,k);if(act&&o!=='peut')await say(`${SP[c.sp].n} apprend ${MV[k].n}${o&&o!=='plus'?' à la place de '+o:''} !`,1.1)}
-   const ev=SP[c.sp].evo;if(ev&&c.lv>=ev[0])BT.evo.push(c)}}}
+   const ev=SP[c.sp].evo;if(ev&&c.lv>=ev[0]){if(SP[c.sp].br)toast(`${SP[c.sp].n} peut évoluer : choisis sa forme dans le menu Équipe.`);else BT.evo.push(c)}}}}
 async function evolve(c){const old=c.sp,nw=[].concat(SP[old].evo[1])[Math.random()*[].concat(SP[old].evo[1]).length|0],a=BT.A;if(a.c!==c){await enter(a,c)}a.gone=false;a.sc=1;shotB('seul',2.4);BT.cam.d=5.2;AU.s('evo');await say(`${SP[old].n} ... Quoi ? Il évolue !`,.8);const L={x:a.x,y:a.y+1,z:a.z,r:9,c:[1,1,1],pr:.9};LIGHTS.push(L);await anim(2.4,u=>{a.fl=Math.min(.2,u*.25);a.up=u*.5;L.c=[2*u,3*u,3*u];c.sp=u>.45&&Math.sin(u*u*60)>0||u>.93?nw:old;const q=u*30;for(let i=0;i<3;i++){const g=q+i*2.1,r=1.6*(1-u*.6);part({x:a.x+Math.cos(g)*r,y:a.y+u*2.4,z:a.z+Math.sin(g)*r,vy:.8,s:.18,s1:.01,c:[.9,1.8,1.7],l:.8})}});c.sp=nw;R.flashC=[1,1,1];R.flash=.85;AU.s('capture');shake(.7);const pct=c.hp/maxHp(c);c.hp=maxHp(c);void pct;G.seen[nw]=G.own[nw]=1;rs(old,'e');onEvo(nw);c.me=[...new Set([...(c.me||[]),...c.mv])];for(const[l,k]of SP[nw].m)if(l<=c.lv&&!c.mv.includes(k)&&c.mv.length<4)c.mv.push(k);await anim(.6,u=>{a.up=.5*(1-u);a.fl=.2*(1-u);L.c=[2*(1-u),3*(1-u),3*(1-u)]});LIGHTS.splice(LIGHTS.indexOf(L),1);a.fl=0;a.up=0;plates();await say(`Félicitations ! ${SP[old].n} évolue en ${SP[nw].n} !`,2.4)}
 /* capture : trois notes a sonner quand la lumiere passe dans l'arc */
 function accord(c,boss){return new Promise(res=>{const cvA=$('#acc'),x=cvA.getContext('2d');cvA.parentElement.hidden=false;const hp=c.hp/maxHp(c),st=BT.E.st.length?.1:0;const w=BT.bk==='master'?6:cl((.22+(1-hp)*.62*(.55+SP[c.sp].r)+st-(boss?.08:0)-c.lv*.0022)*Math.sqrt(BM[BT.bk]||1),.17,1.3);let n=0,ang=rnd(TAU),tg=rnd(TAU),sp=2.5+c.lv*.03+(boss?.4:0),t=0,ok=0,miss=0,shk=0,done=0;const auto=G.opt.auto;
@@ -2309,7 +2309,7 @@ const talk0=talk;talk=async function(n){const S=l=>DLG.say(n.k,n.n,l),L=G.L;
   else if(s.t==='duel'){if(!G.team.some(c=>c.hp>0))await S(['Tes Pokémon sont épuisés. Soigne-les d\'abord.']);else{const lv=nivT(n.k,s.team);const i=await choose(`Combat contre ${n.n.split(',')[0]}, niveau ${lv}`,['Accepter le combat','Me préparer encore']);if(i===0){const w=await battle({foes:equipeD(s.team,WORLD.id),tr:malins(n,WORLD.id),dur:1.02,x:n.x,z:n.z});if(w==='win'){G.mode='cine';const bg=!s.who&&St.badge;floatTop('+'+give({a:lv*60}));if(bg){avance();await badgeVue(bg)}await S(s.tx);if(!bg)avance()}else{hud();return}}}}
   if(WORLD.id==='gel'&&n.who&&stp('gel')>2)G.npc=G.npc.filter(q=>q!==n)}
  hud();save();n.dir=n.d0;G.mode='world';G.lock=.35};
-async function boutique(S){await S(['Bienvenue ! Regarde, touche, achète.']);const A=[['poke',5,400,0],['super',5,1100,1],['hyper',5,2800,3],['potion',1,250,0],['rappel',1,600,1],['fil',1,8000,3],['baie',5,250,0]];for(;;){const D=A.filter(a=>rnk()>=a[3]),e=bn('eclat');const o=D.map(a=>`${a[1]} ${nm(a[0],a[1])} : ${a[2]} ₽`);if(e)o.push(`Vendre un Éclat étoile : +500 ₽ (${e})`);o.push('Au revoir');const i=await choose(`Tu as ${G.L.money} ₽`,o);if(i===o.length-1)return;if(i<D.length){const a=D[i];if(G.L.money>=a[2]){G.L.money-=a[2];bs(a[0],a[1]);AU.s('baie')}else{AU.s('non');toast('Pas assez d\'argent.')}}else{bs('eclat',-1);G.L.money+=500;AU.s('ok')}hud()}}
+async function boutique(S){await S(['Bienvenue ! Regarde, touche, achète.']);const A=[['poke',5,400,0],['super',5,1100,1],['hyper',5,2800,3],['potion',1,250,0],['rappel',1,600,1],['baie',5,250,0]];for(;;){const D=A.filter(a=>rnk()>=a[3]),e=bn('eclat');const o=D.map(a=>`${a[1]} ${nm(a[0],a[1])} : ${a[2]} ₽`);if(e)o.push(`Vendre un Éclat étoile : +500 ₽ (${e})`);o.push('Au revoir');const i=await choose(`Tu as ${G.L.money} ₽`,o);if(i===o.length-1)return;if(i<D.length){const a=D[i];if(G.L.money>=a[2]){G.L.money-=a[2];bs(a[0],a[1]);AU.s('baie')}else{AU.s('non');toast('Pas assez d\'argent.')}}else{bs('eclat',-1);G.L.money+=500;AU.s('ok')}hud()}}
 /* ---- interactions ---- */
 let legIci=()=>(LEGS[WORLD.id]||[]).filter(l=>!G.L.leg[l[0]]&&!(G.L.fat&&G.played<(G.L.fat[l[0]]||0))&&rnk()>=l[2]&&!(l[0]===245&&!G.f.cerf)&&!((l[0]===483||l[0]===484)&&!fini('temple'))&&!(l[0]===487&&G.L.av.c<AV.length));
 function legPos(){if(WORLD.lp)return;WORLD.lp={};const r=mulberry(WORLD.id.length*991+7);for(const l of LEGS[WORLD.id]||[])for(let k=0;k<900;k++){const x=16+r()*128,z=(WORLD.id==='clairval'?44:16)+r()*(WORLD.id==='clairval'?98:126);if(WORLD.bordD(x,z)<5||WORLD.ground(x,z)<.6||WORLD.slope(x,z)>.45||WORLD.blocked(x,z,1.4)||WORLD.plaza(x,z)<24||WORLD.distPath(x,z)<7||Object.values(WORLD.lp).some(p=>Math.hypot(p[0]-x,p[1]-z)<16))continue;WORLD.lp[l[0]]=l[0]===493?[80,38]:[x,z];break}}
@@ -2576,7 +2576,7 @@ const jouerIntro=()=>film(INTRO(),{pre:preIntro}),jouerFin=s=>film(FINAL(s),{pre
 addEventListener('keydown',e=>{if(!CI.on||e.repeat)return;if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();passer()}else if(e.code==='Space'||e.code==='Enter'){const b=$('#skip');if(document.activeElement!==b){e.preventDefault();b.focus()}}},true);
 $('#skip').onclick=passer;
 /* ---- ecran titre ---- */
-const VT='V00.19',MT=['p452','p130','p467','p473'];let ttM=0,ttI=0;
+const VT='V00.20',MT=['p452','p130','p467','p473'];let ttM=0,ttI=0;
 function titreFond(){const T=12,t=G.t,i=Math.floor(t/T)%4,u=t%T,k=MT[i],X=innerWidth<innerHeight?62:76.5,Z=62,r=ez(cl(u/2.6,0,1))*(1-ez(cl((u-T+1.6)/1.6,0,1)));needS(MT[(i+1)%4]);cbPre(MT);const o={s:5.6,up:mix(-13,-.4,r)+.12*Math.sin(t*1.1),tint:[.17,.10,.24],sq:1+.008*Math.sin(t*1.3)};cbEnt(k,X,Z,.1,0,o)||drawEnt0(k,X,Z,.25,0,o);if(ttI!==i){ttI=i;R.flashC=[.75,.55,1];R.flash=.16}}
 const camTitle0=camTitle;camTitle=function(dt){CI.dt=dt;camTitle0(dt);const c_=R.cam;c_.pitch=.03;c_.ty+=.8;if(innerWidth<innerHeight){c_.dist*=1.3;c_.ty-=4.2;c_.pitch=.03+4/c_.dist;c_.tx+=.7}R.tod=.762;FR.foc=1.15;LIGHTS.length=0;const X=innerWidth<innerHeight?67:86,Z=59;faille(X,hy(70,62)+1,Z,14,.5+.12*Math.sin(G.t*.8),dt)};
 function carteSv(s){const L=s.L||{},n=Object.keys(s.own||{}).length,m=Math.floor((s.played||0)/60),reg=REG[L.reg||'clairval'].n;let r=0;while(r<10&&(L.rp||0)>=RANG[r+1])r++;return`<div class="tsv"><div><b>${reg}</b><span>Étoile ${r}</span><span>${n} Pokémon sur ${ORDER.length}</span><span>${m>59?Math.floor(m/60)+' h ':''}${m%60} min</span></div><div class="teq">${s.team.map(c=>`<img src="${portrait(spk(c),96)}" alt="${SP[c.sp].n}">`).join('')}</div></div>`}
@@ -2997,7 +2997,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>.tal{display:block;margin-t
 const bmenu0=bmenu;bmenu=function(h,big){bmenu0(h,big);const d=$('#bmenu');if(!d.querySelector('.mvs'))return;const p=document.createElement('p');p.id='mvd';d.querySelector('.mvs').after(p);const f=e=>{const k=e.target.closest&&e.target.closest('button');const m=k&&MV[k.dataset.v];p.textContent=m?(m.pr?'Prioritaire. ':'')+(m.d||''):''};d.querySelectorAll('.mvs button').forEach(b=>{b.addEventListener('focus',f);b.addEventListener('mouseenter',f)});if(document.activeElement&&d.contains(document.activeElement))f({target:document.activeElement});else{const m=MV[d.querySelector('.mvs button:not([disabled])')?.dataset.v];p.textContent=m?m.d||'':''}};
 /* ---- objets et argent hors combat ---- */
 const onb0=onBeat;onBeat=function(c){const m=G.L.money;onb0(c);if(G.team.some(q=>q.it==='piece'))G.L.money+=Math.round((G.L.money-m)*.5);if(G.team.some(q=>q.hp>0&&tl_(q)==='ramassage')&&rnd()<.14){const w=pick([{baie:2},{super:1},{noig:1},{fer:1},{herbe:1},{framby:1}]);floatTop('Ramassage : +'+give(w))}};
-const bout0=boutique;boutique=async function(S){await S(['Bienvenue ! Regarde, touche, achète.']);for(;;){const i=await choose(`Tu as ${G.L.money} ₽`,['Balls et soins','Objets à faire tenir','Vendre des Éclats étoile','Au revoir']);if(i===3)return;if(i===0)await bout0(async()=>{});else if(i===2){for(;;){const e=bn('eclat');if(!e){await S(['Tu n\'as pas d\'Éclat étoile. Les Barons en lâchent souvent.']);break}const v=await choose(`${e} Éclat${e>1?'s':''} étoile, 500 ₽ pièce`,['En vendre un',`Tout vendre (${e*500} ₽)`,'Retour']);if(v===2)break;const n=v?e:1;bs('eclat',-n);G.L.money+=n*500;AU.s('ok');hud()}}
+const bout0=boutique;boutique=async function(S){await S(['Bienvenue ! Regarde, touche, achète.']);for(;;){const i=await choose(`Tu as ${G.L.money} ₽`,['Balls et soins','Objets à faire tenir','Vendre des Éclats étoile','Objets d\'évolution','Au revoir']);if(i===4)return;if(i===3){await rayonEv();continue}if(i===0)await bout0(async()=>{});else if(i===2){for(;;){const e=bn('eclat');if(!e){await S(['Tu n\'as pas d\'Éclat étoile. Les Barons en lâchent souvent.']);break}const v=await choose(`${e} Éclat${e>1?'s':''} étoile, 500 ₽ pièce`,['En vendre un',`Tout vendre (${e*500} ₽)`,'Retour']);if(v===2)break;const n=v?e:1;bs('eclat',-n);G.L.money+=n*500;AU.s('ok');hud()}}
  else for(let p=0;;){const K=Object.keys(OBJ).filter(k=>rnk()>=OBJ[k][3]),L=K.slice(p*7,p*7+7),O=L.map(k=>`${oi(k)} ${OBJ[k][0]} : ${OBJ[k][2]} ₽ <small style="display:block;opacity:.8;font-weight:400">${OBJ[k][1]}</small>`),more=K.length>(p+1)*7;if(more)O.push('Suite');O.push(p?'Page précédente':'Retour');const v=await choose(`Objets à faire tenir, tu as ${G.L.money} ₽`,O);if(v===O.length-1){if(!p)break;p--;continue}if(more&&v===O.length-2){p++;continue}const k=L[v],c=OBJ[k][2];if(G.L.money>=c){G.L.money-=c;donneObj(k);AU.s('baie');floatTop(`${OBJ[k][0]} acheté. Donne-le dans le menu, Équipe.`,1)}else{AU.s('non');toast('Pas assez d\'argent.')}hud()}}};
 /* ---- equipe : choisir ses attaques et son objet ---- */
 const men2=drawMenu;drawMenu=function(){men2();if(tab!=='equipe')return;const b=$('#mbody'),s=[...G.team,...G.box].find(c=>c.id===selC),F=b.querySelector('.fiche');if(!s||!F)return;const t=TAL[tl_(s)],K=sait(s),d=document.createElement('div');d.className='tac';const O=Object.keys(objs()).filter(k=>objs()[k]>0);
@@ -3630,7 +3630,7 @@ async function accourt(n){n.auto=0;G.mode='cine';G.mt=G.vol=0;AU.s('alerte');flo
 const rivIci=()=>RIV.findIndex((E,i)=>E&&E.r===WORLD.id&&E.ok()&&(!GU().rl[i]||i===7&&GU().rl[7]));
 /* ================= la Guilde ================= */
 const GOY=[['p59',82],['p214',82],['p65',83],['p448',84],['p143',85],['p445',88]];RV.goyah=['clairval',GOY,'orbe','Maître contre Maître. Il n\'y a rien de meilleur au monde. À part la soupe de Mamie Rose.'];
-const RWG={3:[{a:4000,hyper:5},'bandeau','Trois badges : rang Bronze. Tu ne trembles plus en entrant sur un terrain, ça se voit.'],6:[{a:9000,eclat:6,bonbon:2,fil:1},'oeuf','Six badges : rang Argent. À ton âge, j\'en avais quatre. Ne le répète pas. Je t\'ai glissé un Fil de Liaison : certains Pokémon n\'évoluent qu\'avec ça.'],9:[{a:16000,master:1},null,'Neuf badges : rang Or. La Guilde t\'offre sa tenue. Elle gratte un peu au début.','o_guilde'],12:[{a:20000,master:1,bonbon:4},'restes','Douze badges. Tous. Il n\'y a pas de mot pour ça, alors j\'ai dit « Platine ».']};
+const RWG={3:[{a:4000,hyper:5},'bandeau','Trois badges : rang Bronze. Tu ne trembles plus en entrant sur un terrain, ça se voit.'],6:[{a:9000,eclat:6,bonbon:2,fil:1},'oeuf','Six badges : rang Argent. À ton âge, j\'en avais quatre. Ne le répète pas. Je t\'ai glissé un Fil de Liaison : certains Pokémon n\'évoluent qu\'avec ça, une fois au niveau 40.'],9:[{a:16000,master:1},null,'Neuf badges : rang Or. La Guilde t\'offre sa tenue. Elle gratte un peu au début.','o_guilde'],12:[{a:20000,master:1,bonbon:4},'restes','Douze badges. Tous. Il n\'y a pas de mot pour ça, alors j\'ai dit « Platine ».']};
 Object.assign(TENUES,{o_guilde:['Tenue de la Guilde','Celle des explorateurs de rang Or.',0,'Goyah, à 9 badges']});
 const goyah=n=>scene(n,async S=>{const g=GU(),q=nBdg();if(!G.f.starter){await S(['Tu n\'as pas encore de Pokémon ? Le Professeur Chen en a trois, près de la fontaine. Choisis avec le ventre, pas avec la tête.']);return}
  if(!g.vu){g.vu=1;await S(['Ah ! Voilà donc {le dormeur|la dormeuse} de la fontaine ! Je suis Goyah, Maître de la Guilde des Dresseurs.','Orvane compte douze Champions, dans ses villages et ses coins perdus. Chacun donne un badge à qui le bat.','On dit que je suis le dresseur le plus fort d\'Orvane. C\'est ce qui est écrit sur la porte, en tout cas. C\'est moi qui l\'ai écrit.','Réunis les douze badges, et viens m\'affronter. En attendant, prends ça : la Guilde s\'occupe de ses novices.']);floatTop('Bienvenue dans la Guilde ! '+give({super:3,potion:2}),1);floatTop('Tes badges sont dans le menu, onglet Guilde',1)}
@@ -4946,18 +4946,55 @@ const compR=composeL;composeL=function(){compR();const D=rokIci();if(!D||BT.on||
 const loadR=load;load=function(o){loadR(o);if(G.f.foret&&G.f.lac&&G.f.ruines&&!G.f.col){G.f.col=1;WORLD.fogWall=false}};
 </script>
 <script>
-/* ================= V00.19 : Fil de Liaison. Les Pokemon qui evoluent par echange evoluent avec cet objet, a partir du niveau 40 ================= */
-const FILN=40,FILE_={61:[186],64:[65],67:[68],75:[76],79:[199],93:[94],95:[208],112:[464],117:[230],123:[212],125:[466],126:[467],137:[233],233:[474],349:[350],356:[477],366:[367,368]};
-/* on retire ces formes de l'evolution par niveau ; les autres branches (Tartard, Flagadoss) ne changent pas */
-for(const n in FILE_){const S=SP['p'+n],L=FILE_[n].map(q=>'p'+q),R=[].concat(S.evo[1]).filter(q=>!L.includes(q));S.fil=L;if(R.length)S.evo=[S.evo[0],R.length>1?R:R[0]];else delete S.evo}
-NOMI.fil='Fil de Liaison';
+/* ================= V00.20 : objets d'evolution. Pierres : a tout niveau. Evolutions par echange : niveau 40, avec le Fil de Liaison ou l'objet propre au Pokemon ================= */
+const FILN=40,
+/* cle : [nom, prix, etoiles, famille p(ierre) ou r(are), niveau minimum, [[de, vers]...]] */
+OBEV={
+feu:['Pierre Feu',2500,1,'p',1,[[37,38],[58,59],[133,136]]],
+eau:['Pierre Eau',2500,1,'p',1,[[61,62],[90,91],[120,121],[133,134],[271,272]]],
+foudre:['Pierre Foudre',2500,1,'p',1,[[25,26],[133,135]]],
+plante:['Pierre Plante',2500,1,'p',1,[[44,45],[70,71],[102,103],[274,275],[133,470]]],
+lune:['Pierre Lune',2500,1,'p',1,[[30,31],[33,34],[35,36],[39,40],[300,301]]],
+soleil:['Pierre Soleil',2500,1,'p',1,[[44,182],[191,192]]],
+glace:['Pierre Glace',3500,2,'p',1,[[133,471]]],
+nuit:['Pierre Nuit',3500,2,'p',1,[[198,430],[200,429]]],
+pecl:['Pierre Éclat',3500,2,'p',1,[[176,468],[315,407]]],
+aube:['Pierre Aube',3500,2,'p',1,[[281,475],[361,478]]],
+fil:['Fil de Liaison',8000,3,'r',FILN,[[64,65],[67,68],[75,76],[93,94]]],
+electr:['Électriseur',8000,3,'r',FILN,[[125,466]]],
+magmar:['Magmariseur',8000,3,'r',FILN,[[126,467]]],
+protec:['Protecteur',8000,3,'r',FILN,[[112,464]]],
+amelio:['Améliorator',8000,3,'r',FILN,[[137,233]]],
+cd:['CD Douteux',8000,3,'r',FILN,[[233,474]]],
+metal:['Peau Métal',8000,3,'r',FILN,[[95,208],[123,212]]],
+roche:['Roche Royale',8000,3,'r',FILN,[[61,186],[79,199]]],
+draco:['Écaille Draco',8000,3,'r',FILN,[[117,230]]],
+belec:['Bel\'Écaille',8000,3,'r',FILN,[[349,350]]],
+tissu:['Tissu Fauche',8000,3,'r',FILN,[[356,477]]],
+dento:['Dent Océan',8000,3,'r',FILN,[[366,367]]],
+ecailo:['Écaille Océan',8000,3,'r',FILN,[[366,368]]],
+griffe:['Griffe Rasoir',5000,2,'r',1,[[215,461]]],
+croc:['Croc Rasoir',5000,2,'r',1,[[207,472]]]};
+/* SP[x].obe : liste [objet, forme, niveau]. Ces formes sortent de l'evolution par niveau */
+for(const k in OBEV){NOMI[k]=OBEV[k][0];for(const[a,b]of OBEV[k][5]){const S=SP['p'+a];(S.obe=S.obe||[]).push([k,'p'+b,OBEV[k][4]])}}
+for(const p of ORDER){const S=SP[p];if(!S.obe)continue;S.fil=S.obe.map(o=>o[1]);const R=S.evo?[].concat(S.evo[1]).filter(q=>!S.fil.includes(q)):[];/* br : plusieurs voies, le joueur choisit dans le menu */if(R.length){S.evo=[S.evo[0],R.length>1?R:R[0]];S.br=1}else delete S.evo}
 /* la tache « Faire evoluer » reste valable pour eux */
-const tachF=taches;taches=function(sp){const T=tachF(sp),s=SP[sp];if(s.fil&&!s.evo&&!s.leg)T.push(['e','Faire évoluer',[1],2]);return T};
-function lier(c,q){if(c.lv<FILN||bn('fil')<1||!(SP[c.sp].fil||[]).includes(q))return false;bs('fil',-1);const h=maxHp(c)-c.hp;floatTop(`Le fil s'illumine : ${SP[c.sp].n} évolue en ${SP[q].n} !`,1);rs(c.sp,'e');c.sp=q;c.hp=c.hp<=0?0:Math.max(1,maxHp(c)-h);c.me=[...new Set([...(c.me||[]),...c.mv])];G.own[q]=G.seen[q]=1;onEvo(q);AU.s('evo');save();return true}
-const menuF=drawMenu;drawMenu=function(){menuF();if(tab!=='equipe')return;const c=[...G.team,...G.box].find(c=>c.id===selC),row=document.querySelector('#menu .fiche .row');if(!c||!row||!SP[c.sp].fil)return;
- const add=(t,f)=>{const x=document.createElement('button');x.textContent=t;if(f)x.onclick=()=>{f();hud();drawMenu()};else{x.disabled=true;x.style.opacity=.6}row.append(x)},L=SP[c.sp].fil;
- if(c.lv<FILN)add(`Évolue avec un Fil de Liaison, au niveau ${FILN}`);else if(!bn('fil'))add('Il te faut un Fil de Liaison (boutique)');else for(const q of L)add(`Fil de Liaison (${bn('fil')}) : évoluer en ${SP[q].n}`,()=>lier(c,q))};
-const ficF=fiche;fiche=function(s){const r=ficF(s);return SP[s].fil&&(G.seen[s]||G.own[s])?r.replace('</small>',`. Évolue avec un Fil de Liaison, au niveau ${FILN}</small>`):r};
+const tachF=taches;taches=function(sp){const T=tachF(sp),s=SP[sp];if(s.obe&&!s.evo&&!s.leg)T.push(['e','Faire évoluer',[1],2]);return T};
+function lier(c,q){const o=(SP[c.sp].obe||[]).find(o=>o[1]===q);if(!o||c.lv<o[2]||bn(o[0])<1)return false;bs(o[0],-1);const h=maxHp(c)-c.hp;floatTop(`${NOMI[o[0]]} : ${SP[c.sp].n} évolue en ${SP[q].n} !`,1);rs(c.sp,'e');c.sp=q;c.hp=c.hp<=0?0:Math.max(1,maxHp(c)-h);c.me=[...new Set([...(c.me||[]),...c.mv])];G.own[q]=G.seen[q]=1;onEvo(q);AU.s('evo');save();return true}
+const besO=o=>`${NOMI[o[0]]}${o[2]>1?`, niveau ${o[2]}`:''}`;
+const menuF=drawMenu;drawMenu=function(){menuF();const b=document.querySelector('#menu');
+ if(tab==='atelier'){const L=Object.keys(OBEV).filter(k=>bn(k)>0),h=b.querySelector('h3');if(h&&L.length)h.nextElementSibling.insertAdjacentHTML('afterend',`<h3 style="margin-top:22px">Objets d'évolution</h3><div class="row">${L.map(k=>`<span class="mat">${NOMI[k]} <b>${bn(k)}</b></span>`).join('')}</div><p>À utiliser dans l'onglet Équipe, sur la fiche du Pokémon.</p>`);return}
+ if(tab!=='equipe')return;const c=[...G.team,...G.box].find(c=>c.id===selC),row=b.querySelector('.fiche .row');if(!c||!row||!SP[c.sp].obe)return;const L=SP[c.sp].obe,non=[];
+ for(const o of L){if(c.lv>=o[2]&&bn(o[0])){const x=document.createElement('button');x.textContent=`${NOMI[o[0]]} (${bn(o[0])}) : évoluer en ${SP[o[1]].n}`;x.onclick=()=>{lier(c,o[1]);hud();drawMenu()};row.append(x)}else non.push(besO(o))}
+ if(non.length)row.insertAdjacentHTML('afterend',`<p class="obev">${non.length<L.length?'Évolue aussi avec':'Évolue avec'} : ${non.join(' ; ')}.</p>`)};
+const ficF=fiche;fiche=function(s){const r=ficF(s),o=SP[s].obe;return o&&(G.seen[s]||G.own[s])?r.replace('</small>',`. Évolue avec : ${o.map(besO).join(' ; ')}</small>`):r};
+/* boutique : un rayon de plus. Le nom d'un Pokemon de l'equipe qui peut s'en servir est indique */
+document.head.insertAdjacentHTML('beforeend','<style>#cho{max-height:calc(100vh - 52px);overflow-y:auto}</style>');
+async function rayonEv(){for(;;){const f=await choose(`Tu as ${G.L.money} ₽`,['Pierres d\'évolution','Objets rares','Retour']);if(f===2)return;const F=f?'r':'p';for(;;){const L=Object.keys(OBEV).filter(k=>OBEV[k][3]===F&&rnk()>=OBEV[k][2]);if(!L.length){toast(`Ce rayon ouvre à ${F==='p'?1:2} étoile${F==='p'?'':'s'} de recherche.`);break}
+ const i=await choose(`Tu as ${G.L.money} ₽`,[...L.map(k=>{const q=[...G.team,...G.box].find(c=>(SP[c.sp].obe||[]).some(o=>o[0]===k));return`${NOMI[k]} : ${OBEV[k][1]} ₽${bn(k)?` (${bn(k)} en poche)`:''}${q?`, pour ${SP[q.sp].n}`:''}`}),'Retour']);if(i>=L.length)break;const k=L[i];if(G.L.money<OBEV[k][1]){AU.s('non');toast('Pas assez d\'argent.')}else{G.L.money-=OBEV[k][1];bs(k,1);AU.s('capture');floatTop('+1 '+NOMI[k])}hud()}}}
+/* gisements : une pierre de temps en temps, selon la region */
+const PIR={clairval:['lune','plante','foudre'],marais:['nuit','eau','plante'],cote:['eau','soleil','foudre'],volcan:['feu','soleil','nuit'],gel:['glace','aube','lune'],temple:['pecl','aube','feu']};
+const cueP=cueillir;cueillir=function(n){const d=nodK()[n.i];cueP(n);if(!d&&nodK()[n.i]&&n.t==='fer'&&rnd()<.15){const k=pick(PIR[WORLD.id]||PIR.clairval);bs(k,1);AU.s('capture');floatTop('Dans la roche : '+NOMI[k]+' !',1);hud()}};
 </script>
 <script>
 /* ================= fluidite : la finesse de l'image suit la carte graphique ================= */

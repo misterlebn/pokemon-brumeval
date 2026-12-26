@@ -63,3 +63,9 @@ for a,b in[("f[n.g]=1;await S(n.k+'1');","f[n.g]=1;save();await badgeVue({foret:
 ("toast(`Tu obtiens le ${{foret:'Badge Prisme',lac:'Badge Cascade',ruines:'Badge Roche'}[k]} !`+(n<3?` Encore ${3-n} stèle${n<2?'s':''}.`:' Les trois stèles brillent.')","toast((n<3?`La stèle s'éveille. Encore ${3-n} stèle${n<2?'s':''}.`:'Les trois stèles brillent.')")]:
  assert q.count(a)==1,a;q=q.replace(a,b)
 open(g,'w',encoding='utf8').write(q)
+
+# V00.20 : un Pokemon qui a plusieurs voies d'evolution n'evolue pas tout seul
+g2=g.replace('game.js','battle.js');q=open(g2,encoding='utf8').read()
+a="if(ev&&c.lv>=ev[0])BT.evo.push(c)";assert q.count(a)==1
+q=q.replace(a,"if(ev&&c.lv>=ev[0]){if(SP[c.sp].br)toast(`${SP[c.sp].n} peut évoluer : choisis sa forme dans le menu Équipe.`);else BT.evo.push(c)}")
+open(g2,'w',encoding='utf8').write(q)
