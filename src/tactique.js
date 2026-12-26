@@ -49,7 +49,7 @@ function facteur(a,b,m,k,q){const A=a.c,D=b.c,ta=tl_(A),td=tl_(D),io=A.it,id=D.i
  if(m.t==='sol'&&td==='levitation')return{f:0,ty:0,im:'levitation'};if(m.t==='eau'&&td==='absorbeau'||m.t==='elec'&&td==='absorbvolt'||m.t==='feu'&&td==='torche')return{f:0,ty:0,im:td};
  if(stab(m.t,A.sp))f*=ta==='adaptabilite'?1.36:1.12;if(ta==='technicien'&&m.p<=62)f*=1.28;if(ta==='forcepure'&&ct)f*=1.24;if(ta==='cran'&&malade(a))f*=1.4;if(pv<.36&&({engrais:'plante',brasier:'feu',torrent:'eau',essaim:'insecte'})[ta]===m.t)f*=1.42;if(ta==='sniper'&&q===2)f*=1.2;if(a.tor&&m.t==='feu')f*=1.3;
  if(io==='orbe')f*=1.24;if(io==='bandeau'&&ct)f*=1.13;if(io&&io.slice(2)===m.t&&io[1]==='_')f*=1.18;
- if(td==='filtre'&&ty>1)f*=.76;if(td==='isograisse'&&(m.t==='feu'||m.t==='glace'))f*=.6;if(td==='multiecaille'&&D.hp>=maxHp(D))f*=.6;if(id==='evoluroc'&&SP[D.sp].evo)f*=.74;if(has(b,'mur')&&!m.br)f*=.64;
+ if(td==='filtre'&&ty>1)f*=.76;if(td==='isograisse'&&(m.t==='feu'||m.t==='glace'))f*=.6;if(td==='multiecaille'&&D.hp>=maxHp(D))f*=.6;if(id==='evoluroc'&&(SP[D.sp].evo||SP[D.sp].fil))f*=.74;if(has(b,'mur')&&!m.br)f*=.64;
  const W=BT.met&&METEO[BT.met.k];if(W&&W[1]===m.t)f*=1.3;if(W&&W[2]===m.t)f*=.7;
  if(m.fa&&malade(a))f*=1.8;if(m.gy)f*=cl(statOf(D,3)*bo_(b,'v')/(statOf(A,3)*bo_(a,'v')),.7,1.7);if(m.ek)f*=cl(statOf(A,3)*bo_(a,'v')/(statOf(D,3)*bo_(b,'v')),.7,1.7);if(m.pv)f*=.5+.7*pv;if(m.re&&has(b,'dodo'))f*=1.9;
  f*=bo_(a,'a')/bo_(b,'d')*(has(a,'peur')?.8:1)*(has(a,'brule')&&ct&&ta!=='cran'?.85:1);return{f,ty}}
